@@ -110,12 +110,11 @@
   .wiz-body{padding:18px 20px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 34%)}
   .wiz-body.collapsed{display:none}
 
-  /* Guided 2-step selector dock */
-  .wiz-dock{
-    background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:13px;
-    padding:14px 16px;margin-bottom:15px;display:flex;flex-direction:column;gap:12px;
+  /* Guided 2-step selector dock + Seamless Browser-Tab Personas */
+  .wiz-dock-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-bottom:10px;padding:0 2px;
   }
-  .wiz-dock-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .wiz-step-lbl{
     display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#1e3a8a;
   }
@@ -134,34 +133,48 @@
   .wb-btn:hover{background:rgba(255,255,255,.55)}
   .wb-btn.on{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.28)}
 
-  .wiz-personas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .wiz-personas{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    background:#e5ecf6;border:1.5px solid #cbd5e1;border-bottom:none;
+    border-radius:13px 13px 0 0;padding:5px 5px 0;position:relative;z-index:2;
+  }
   @media(max-width:860px){.wiz-personas{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.wiz-personas{grid-template-columns:1fr}}
   .wp-btn{
-    position:relative;text-align:left;border:1.5px solid #94a3b8;background:var(--card);color:var(--ink);
-    padding:11px 13px;border-radius:11px;cursor:pointer;transition:.16s;
-    display:flex;flex-direction:column;gap:3px;box-shadow:0 2px 5px rgba(15,23,42,.06);
+    position:relative;text-align:left;border:none;background:transparent;color:#475569;
+    padding:11px 13px 12px;border-radius:9px 9px 0 0;cursor:pointer;transition:.15s;
+    display:flex;flex-direction:column;gap:3px;
   }
-  .wp-btn:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.12)}
-  .wp-main{font-size:14.2px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .wp-sub{font-size:11.8px;color:var(--sub);font-weight:500;line-height:1.35}
+  .wp-btn:not(:last-child)::after{
+    content:"";position:absolute;right:0;top:20%;bottom:20%;width:1px;background:#cbd5e1;transition:opacity .15s;
+  }
+  .wp-btn:hover{background:rgba(255,255,255,.55)}
+  .wp-btn:hover .wp-main{color:var(--brand)}
+  .wp-main{font-size:14.2px;font-weight:800;color:#334155;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .wp-sub{font-size:11.8px;color:#64748b;font-weight:500;line-height:1.38}
   .wp-chk{
     font-size:10.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);
-    border:1px solid var(--brand-border);padding:1px 6px;border-radius:999px;display:none;
+    border:1px solid var(--brand-border);padding:1px 6px;border-radius:999px;display:none;flex:none;
   }
   .wp-btn.on{
-    background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-color:#1d4ed8;color:#fff;
-    box-shadow:0 6px 18px rgba(37,99,235,.28);transform:translateY(-1px);
+    background:var(--card);color:var(--brand);
+    box-shadow:0 -1px 0 #cbd5e1, 1px 0 0 #cbd5e1, -1px 0 0 #cbd5e1, 0 3px 0 var(--card);
+    z-index:3;
   }
-  .wp-btn.on .wp-main{color:#fff}
-  .wp-btn.on .wp-sub{color:rgba(255,255,255,.86)}
-  .wp-btn.on .wp-chk{display:inline-block;background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35);color:#fff}
+  .wp-btn.on .wp-main{color:#1d4ed8}
+  .wp-btn.on .wp-sub{color:#475569}
+  .wp-btn.on .wp-chk{display:inline-block}
+  .wp-btn.on::after, .wp-btn:has(+ .wp-btn.on)::after{opacity:0}
 
-  .wiz-result{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+  .wiz-result{
+    background:var(--card);border:1.5px solid #cbd5e1;border-top:1px solid #e2e8f0;
+    border-radius:0 0 13px 13px;padding:16px 17px;position:relative;z-index:1;
+    box-shadow:0 4px 14px rgba(15,23,42,.04);
+  }
   .wiz-lead{font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:11px}
   .wiz-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:13px}
   .wiz-step{
-    background:var(--card);border:1.5px solid var(--line);border-top:3px solid #93c5fd;
+    background:var(--soft);border:1.5px solid var(--line);border-top:3px solid #93c5fd;
     border-radius:10px;padding:11px 13px;transition:.15s;
   }
   .wiz-step.pickable{cursor:pointer;user-select:none}
@@ -1018,35 +1031,33 @@
       <button type="button" class="wiz-fold-btn" id="wizFoldBtn">收起向导</button>
     </div>
     <div class="wiz-body" id="wizBody">
-      <div class="wiz-dock">
-        <div class="wiz-dock-top">
-          <span class="wiz-step-lbl"><span class="wiz-step-num">1</span>先点选你现在的身份或目标：</span>
-          <div class="wiz-budget-wrap">
-            <span class="wiz-step-lbl"><span class="wiz-step-num">2</span>预算偏好：</span>
-            <div class="wiz-budget" id="wizBudget">
-              <button type="button" class="wb-btn on" data-budget="free">💸 尽量免费 / 省钱</button>
-              <button type="button" class="wb-btn" data-budget="paid">⚡ 花点小钱买效率</button>
-            </div>
+      <div class="wiz-dock-bar">
+        <span class="wiz-step-lbl"><span class="wiz-step-num">1</span>先点选你现在的身份或目标：</span>
+        <div class="wiz-budget-wrap">
+          <span class="wiz-step-lbl"><span class="wiz-step-num">2</span>预算偏好：</span>
+          <div class="wiz-budget" id="wizBudget">
+            <button type="button" class="wb-btn on" data-budget="free">💸 尽量免费 / 省钱</button>
+            <button type="button" class="wb-btn" data-budget="paid">⚡ 花点小钱买效率</button>
           </div>
         </div>
-        <div class="wiz-personas" id="wizPersonas">
-          <button type="button" class="wp-btn on" data-persona="beginner">
-            <span class="wp-main"><span>🌱 我是零基础小白</span><span class="wp-chk">已选</span></span>
-            <span class="wp-sub">按需挑 1 个或先不装软件，零压力起步</span>
-          </button>
-          <button type="button" class="wp-btn" data-persona="mv">
-            <span class="wp-main"><span>🎵 做音乐与 AI MV</span><span class="wp-chk">已选</span></span>
-            <span class="wp-sub">Suno 原创写歌 ＋ 2 元低成本出片</span>
-          </button>
-          <button type="button" class="wp-btn" data-persona="media">
-            <span class="wp-main"><span>📱 自媒体起号剪辑</span><span class="wp-chk">已选</span></span>
-            <span class="wp-sub">门头改造 ＋ 60 秒稿 ＋ 自动包装</span>
-          </button>
-          <button type="button" class="wp-btn" data-persona="maker">
-            <span class="wp-main"><span>💻 零代码软件/硬件</span><span class="wp-chk">已选</span></span>
-            <span class="wp-sub">开源项目魔改网页 ＋ ESP32 硬件</span>
-          </button>
-        </div>
+      </div>
+      <div class="wiz-personas" id="wizPersonas">
+        <button type="button" class="wp-btn on" data-persona="beginner">
+          <span class="wp-main"><span>🌱 我是零基础小白</span><span class="wp-chk">已选</span></span>
+          <span class="wp-sub">按需挑 1 个或先不装软件，零压力起步</span>
+        </button>
+        <button type="button" class="wp-btn" data-persona="mv">
+          <span class="wp-main"><span>🎵 做音乐与 AI MV</span><span class="wp-chk">已选</span></span>
+          <span class="wp-sub">Suno 原创写歌 ＋ 2 元低成本出片</span>
+        </button>
+        <button type="button" class="wp-btn" data-persona="media">
+          <span class="wp-main"><span>📱 自媒体起号剪辑</span><span class="wp-chk">已选</span></span>
+          <span class="wp-sub">门头改造 ＋ 60 秒稿 ＋ 自动包装</span>
+        </button>
+        <button type="button" class="wp-btn" data-persona="maker">
+          <span class="wp-main"><span>💻 零代码软件/硬件</span><span class="wp-chk">已选</span></span>
+          <span class="wp-sub">开源项目魔改网页 ＋ ESP32 硬件</span>
+        </button>
       </div>
 
       <div class="wiz-result" id="wizResult"></div>
