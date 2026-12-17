@@ -1998,27 +1998,50 @@ function escHtml(s){
 
 /* Verified Official Websites + Network Requirement Registry */
 const SITE_MAP={
-  '通义听悟':{url:'https://tingwu.aliyun.com', net:'cn', label:'通义听悟官网'},
-  '微信输入法':{url:'https://z.weixin.qq.com', net:'cn', label:'微信输入法官网'},
-  'PixPin':{url:'https://pixpin.cn', net:'cn', label:'PixPin 官网'},
-  '沉浸式翻译':{url:'https://immersivetranslate.com', net:'cn', label:'沉浸式翻译官网'},
-  '豆包':{url:'https://www.doubao.com', net:'cn', label:'豆包官网'},
-  'DeepSeek':{url:'https://www.deepseek.com', net:'cn', label:'DeepSeek 官网'},
-  'Suno':{url:'https://suno.com', net:'vpn', label:'Suno 官网'},
-  '即梦':{url:'https://jimeng.jianying.com', net:'cn', label:'即梦官网'},
-  '剪映':{url:'https://www.jianying.com', net:'cn', label:'剪映官网'},
-  '可灵':{url:'https://klingai.cn', net:'cn', label:'可灵 AI 官网'},
-  'LibTV':{url:'https://libtv.com', net:'vpn', label:'LibTV 官网'},
-  'Fish Audio':{url:'https://fish.audio', net:'vpn', label:'Fish Audio 官网'},
-  'FishAudio':{url:'https://fish.audio', net:'vpn', label:'Fish Audio 官网'},
-  '飞影数字人':{url:'https://hifly.cc', net:'cn', label:'飞影数字人官网'},
-  'Remotion':{url:'https://www.remotion.dev', net:'vpn', label:'Remotion 官网'},
-  'GitHub':{url:'https://github.com', net:'vpn', label:'GitHub 官网'},
-  'Awwwards':{url:'https://www.awwwards.com', net:'vpn', label:'Awwwards 官网'},
-  'REA':{url:'https://github.com/morluto/rea', net:'vpn', label:'REA 开源仓库'}
+  'Hermes':{url:'https://github.com/NousResearch/hermes-agent', net:'vpn', btn:'开源主页'},
+  'WorkBuddy':{url:'https://www.workbuddy.cn', net:'cn', btn:'官网'},
+  'Kimi Code':{url:'https://www.kimi.com', net:'cn', btn:'官网'},
+  'Antigravity':{url:'https://antigravity.google', net:'vpn', btn:'官网'},
+  '豆包桌面':{url:'https://www.doubao.com', net:'cn', btn:'官网'},
+  '通义听悟':{url:'https://tingwu.aliyun.com', net:'cn', btn:'官网'},
+  'Gmail':{url:'https://mail.google.com', net:'vpn', btn:'官网'},
+  '沉浸式翻译':{url:'https://immersivetranslate.com', net:'cn', btn:'官网'},
+  '微信输入法':{url:'https://z.weixin.qq.com', net:'cn', btn:'官网'},
+  'PixPin':{url:'https://pixpin.cn', net:'cn', btn:'官网'},
+  'Grok Bot':{url:'https://grok.com', net:'vpn', btn:'官网'},
+  'Lovart':{url:'https://www.lovart.ai', net:'vpn', btn:'官网'},
+  'Codex':{url:'https://chatgpt.com/codex', net:'vpn', btn:'官网'},
+  '滴滴打车 MCP':{url:'https://mcp.didichuxing.com/', net:'cn', btn:'滴滴 MCP 平台'},
+  'Computer Use':{url:'https://chatgpt.com/codex', net:'vpn', btn:'Codex 内置入口'},
+  'Awwwards':{url:'https://www.awwwards.com', net:'vpn', btn:'官网'},
+  'mesh3d':{url:'https://mesh3d.gallery', net:'vpn', btn:'官网'},
+  'REA':{url:'https://github.com/morluto/rea', net:'vpn', btn:'开源仓库'},
+  'Suno':{url:'https://suno.com', net:'vpn', btn:'官网'},
+  '豆包':{url:'https://www.doubao.com', net:'cn', btn:'官网'},
+  'Muse':{url:'https://www.meta.ai', net:'vpn', btn:'Meta AI 官网'},
+  'OpenMontage':{url:'https://github.com/OpenMontageInc/OpenMontage', net:'vpn', btn:'开源仓库'},
+  'Seedance':{url:'https://jimeng.jianying.com', net:'cn', btn:'即梦入口'},
+  'Sora':{url:'https://openai.com', net:'vpn', btn:'OpenAI 官网(已停更)'},
+  'LibTV':{url:'https://www.libtv.com', net:'cn', btn:'官网'},
+  '即梦':{url:'https://jimeng.jianying.com', net:'cn', btn:'官网'},
+  '剪映':{url:'https://www.jianying.com', net:'cn', btn:'官网'},
+  '可灵':{url:'https://klingai.cn', net:'cn', btn:'官网'},
+  'Fish Audio':{url:'https://fish.audio', net:'vpn', btn:'官网'},
+  'FishAudio':{url:'https://fish.audio', net:'vpn', btn:'官网'},
+  '飞影数字人':{url:'https://hifly.cc', net:'cn', btn:'官网'},
+  'Remotion':{url:'https://www.remotion.dev', net:'vpn', btn:'官网'},
+  'GitHub':{url:'https://github.com', net:'vpn', btn:'官网'},
+  'DeepSeek':{url:'https://www.deepseek.com', net:'cn', btn:'官网'},
+  'ESP32':{url:'https://www.espressif.com/zh-hans/products/socs/esp32', net:'cn', btn:'乐鑫官网'},
+  '树莓派':{url:'https://www.raspberrypi.com', net:'cn', btn:'官网'},
+  'Moji 2':{url:'https://github.com/78/xiaozhi-esp32', net:'vpn', btn:'开源生态'},
+  'weiyu-vibevideo-skills':{url:'https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills', net:'vpn', btn:'开源仓库'},
+  'VibeMotion':{url:'https://github.com/vibe-motion/skills', net:'vpn', btn:'开源仓库'}
 };
 
 function findSiteForTool(toolName){
+  if(toolName.includes('Chrome')) return null;
+  if(SITE_MAP[toolName]) return SITE_MAP[toolName];
   for(const [k,v] of Object.entries(SITE_MAP)){
     if(toolName.includes(k)) return v;
   }
@@ -2049,7 +2072,7 @@ function renderLinksGrid(links){
   return `<div class="links-grid">${links.map(([t,u,d])=>{
     const domain=u.replace(/^https?:\/\//,'').split('/')[0];
     const isBili=u.includes('search.bilibili.com');
-    const isVpn=!isBili && ['suno.com','libtv.com','fish.audio','www.remotion.dev','github.com','www.awwwards.com'].some(h=>domain.includes(h));
+    const isVpn=!isBili && ['suno.com','fish.audio','www.remotion.dev','github.com','www.awwwards.com','meta.ai','grok.com','lovart.ai','chatgpt.com','openai.com','antigravity.google','mail.google.com','mesh3d.gallery','modelcontextprotocol.io','docs.anthropic.com'].some(h=>domain.includes(h));
     const badge=isBili
       ? '<span class="net-tag cn">B 站直达</span>'
       : (isVpn ? '<span class="net-tag vpn">需配置外网</span>' : '<span class="net-tag cn">国内直连</span>');
@@ -2458,7 +2481,7 @@ function renderTools(){
       const done = !!state.tools[x._i];
       const isRec = recSet.has(x.name);
       const site = findSiteForTool(x.name);
-      const siteBtn = site ? `<a class="site-link" target="_blank" rel="noopener" href="${site.url}" title="直达 ${site.url}">官网 ↗${site.net==='vpn'?' (需外网)':''}</a>` : '';
+      const siteBtn = site ? `<a class="site-link" target="_blank" rel="noopener" href="${site.url}" title="直达 ${site.url}">${site.btn||'官网'} ↗${site.net==='vpn'?' (需外网)':''}</a>` : '';
       html+=`<div class="card ${done?'is-done':''} ${isRec?'is-rec':''}">
         <div class="card-top">
           <div class="num">${String(x._i).padStart(2,'0')}</div>
@@ -2720,7 +2743,7 @@ const STAGES=[
 
 现在请开始第 1 步。`,
       links:[
-        ['LibTV 官网（课上主力平台）','https://libtv.com','第 4 天重点演示的一站式 AI 视频制作平台（建议配置外网）'],
+        ['LibTV 官网（课上主力平台）','https://www.libtv.com','第 4 天重点演示的一站式 AI 视频制作平台（国内直连）'],
         ['即梦 正版官网','https://jimeng.jianying.com','支持角色参考与多镜头生视频'],
         ['可灵 AI 正版官网','https://klingai.cn','快手旗下国产高画质图生视频平台'],
         ['剪映 正版官网','https://www.jianying.com','补配音与环境音效剪成完整短片'],
