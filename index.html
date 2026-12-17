@@ -195,7 +195,23 @@
     border-radius:0 0 14px 14px;padding:18px 18px 16px;position:relative;z-index:1;
     box-shadow:0 8px 24px rgba(37,99,235,.09);
   }
-  .wiz-lead{font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:11px}
+  .wiz-lead-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px;
+  }
+  .wiz-lead{
+    display:flex;align-items:center;gap:8px;font-size:14.8px;font-weight:800;color:var(--ink);margin-bottom:0;line-height:1.45;
+  }
+  .wiz-lead-ring{
+    flex:none;width:15px;height:15px;border-radius:50%;
+    border:3px solid #ef4444;background:#fff;
+    box-shadow:0 0 0 3px rgba(239,68,68,.14);
+  }
+  .wiz-skip-btn{
+    flex:none;border:1.5px solid #16a34a;background:#f0fdf4;color:#15803d;
+    font-size:12.6px;font-weight:800;padding:5px 13px;border-radius:9px;cursor:pointer;
+    transition:.15s;white-space:nowrap;box-shadow:0 2px 6px rgba(22,163,74,.10);
+  }
+  .wiz-skip-btn:hover{background:#16a34a;color:#fff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,163,74,.22)}
   .wiz-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:13px}
   .wiz-step{
     background:var(--soft);border:1.5px solid var(--line);border-top:3px solid #93c5fd;
@@ -1141,6 +1157,7 @@
   </section>
 
   <!-- 吸顶三大标签页切换栏（告别十几屏长滚动，打开即见闯关实操） -->
+  <div id="mainTabsAnchor"></div>
   <div class="main-tabs-wrap" id="mainTabsWrap">
     <div class="main-tabs" role="tablist">
       <button type="button" class="mtab-btn play-tab on" data-main-tab="play" role="tab">
@@ -2409,8 +2426,14 @@ function renderWizard(){
     stepsHtml=r.steps.map(([t,d])=>`<div class="wiz-step"><b>${t}</b><span>${d}</span></div>`).join('');
   }
   const daysHtml=r.days.map(([id,lbl])=>`<a class="wiz-day-link" href="#${id}" data-jump-day="${id}">${lbl} →</a>`).join('');
+  const skipInstallBtn = (curPersona==='beginner' && curBudget==='free')
+    ? `<button type="button" class="wiz-skip-btn" id="wizSkipInstallBtn">什么都不装，直接跳过</button>`
+    : '';
   res.innerHTML=`
-    <div class="wiz-lead">${r.lead}</div>
+    <div class="wiz-lead-row">
+      <div class="wiz-lead"><span class="wiz-lead-ring" aria-hidden="true"></span><span>${r.lead}</span></div>
+      ${skipInstallBtn}
+    </div>
     <div class="wiz-steps">${stepsHtml}</div>
     ${renderWizardPackHtml()}
     <div class="wiz-step4">
@@ -2461,6 +2484,11 @@ document.getElementById('wizResult').addEventListener('change', e=>{
   renderCamp();
 });
 document.getElementById('wizResult').addEventListener('click', e=>{
+  const skipBtn=e.target.closest('#wizSkipInstallBtn');
+  if(skipBtn){
+    switchMainTab('play', 'mainTabsAnchor');
+    return;
+  }
   const wpt=e.target.closest('[data-wiz-pk-tab]');
   if(wpt){
     wizPackTab = wpt.dataset.wizPkTab;
