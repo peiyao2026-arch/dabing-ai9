@@ -302,9 +302,15 @@
   }
   .jargon-ans b{color:var(--brand)}
 
-  /* Sticky 3-Tab Main Navigation Bar (replaces long-scroll overwhelm) */
+  /* STEP 2 Banner matching STEP 1 style + Sticky 3-Tab Main Navigation Bar */
+  .step2-banner{
+    margin-top:24px;border-radius:16px;overflow:hidden;
+    border:2px solid #93c5fd;
+    box-shadow:0 10px 28px rgba(37,99,235,.10),0 2px 6px rgba(15,23,42,.04);
+    scroll-margin-top:12px;
+  }
   .main-tabs-wrap{
-    position:sticky;top:0;z-index:820;margin:18px -20px 6px;padding:10px 20px;
+    position:sticky;top:0;z-index:820;margin:8px -20px 6px;padding:10px 20px;
     background:rgba(246,247,249,.92);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
@@ -1156,8 +1162,18 @@
     </div>
   </section>
 
-  <!-- 吸顶三大标签页切换栏（告别十几屏长滚动，打开即见闯关实操） -->
-  <div id="mainTabsAnchor"></div>
+  <!-- STEP 2 总领横幅（与 STEP 1 视觉呼应） + 吸顶三大标签页切换栏 -->
+  <section class="step2-banner" id="mainTabsAnchor">
+    <div class="wiz-head">
+      <div class="wiz-head-l">
+        <div class="wiz-title-row">
+          <span class="wiz-badge">STEP 2 · 正式开练</span>
+          <h2>闯关实操营 · 工具清单 · 9 天课件</h2>
+        </div>
+        <div class="wiz-head-sub">三大核心模块：默认先玩「闯关实操营」边学边练！同时可随时切换查找工具或查看 9 天的课件</div>
+      </div>
+    </div>
+  </section>
   <div class="main-tabs-wrap" id="mainTabsWrap">
     <div class="main-tabs" role="tablist">
       <button type="button" class="mtab-btn play-tab on" data-main-tab="play" role="tab">
