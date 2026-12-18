@@ -1264,6 +1264,7 @@
   }
   .sh-del:hover{background:#fee2e2;color:#dc2626}
   .sh-sug-hl{color:#2563eb;font-weight:900}
+  .sh-sug-sub{font-size:11px;color:#64748b;font-weight:500;margin-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sh-sug-tag{font-size:10.5px;font-weight:700;color:#64748b;background:#f1f5f9;padding:1.5px 7px;border-radius:999px;white-space:nowrap;flex-shrink:0}
   .sh-row:hover .sh-sug-tag{background:#dbeafe;color:#1d4ed8}
   .search-hit-bar{
@@ -4581,13 +4582,89 @@ document.getElementById('libSubtabs').addEventListener('click', e=>{
 /* Tools Grid */
 const content=document.getElementById('content'), q=document.getElementById('q');
 let curCat='all';
+const TOOL_SYNONYMS={
+  'Hermes':'本地助手 本地agent 开源agent 公益巡回 安装',
+  'WorkBuddy':'桌面助手 本地助手 国产直连 办公助手 装skill 技能包 免费',
+  'Kimi Code':'写代码 编程 开发 本地编程 国产 程序员 建站',
+  'Antigravity':'写代码 编程 开发 谷歌agent google 海外 开发工具 建站',
+  '通义听悟':'录音转文字 语音转文字 听写 会议纪要 逐字稿 字幕 音频转文字 免费 国产',
+  'Chrome 浏览器':'浏览器 插件 谷歌浏览器 网页',
+  'Gmail':'邮箱 发邮件 收验证码 注册海外 谷歌邮箱',
+  '沉浸式翻译':'翻译 英文网页 双语对照 划词翻译 看外文 外语 插件',
+  '微信输入法（含豆包语音替代）':'说话打字 语音打字 语音输入 懒得打字 输入法 免费',
+  'PixPin':'截屏 截图 录屏 贴图 长截图 截长图 标注 标红框 画框 免费 screenshot',
+  'Grok Bot':'grok 机器人 日报 续火花 远程操控 伴读 群聊 马斯克 xai 海外',
+  'Claude':'写代码 编程 写作 长程规划 架构 agent 最强 第一名 海外',
+  'OpenAI（ChatGPT）':'chatgpt gpt 聊天 对话 推理 画图 生图 语音 通用 海外',
+  'Gemini':'谷歌 google 多模态 看视频 读长文 看pdf 听音频 画图 生图 海外',
+  'Kimi':'看pdf 读论文 看财报 总结长文 联网搜索 长文本 国产 直连',
+  'Qwen（通义千问）':'千问 通义 阿里 开源 国产 直连 长文 代码 免费',
+  'GLM（智谱清言）':'智谱 清言 国产 直连 问答 文档 代码 免费',
+  'MiniMax':'海螺 国产 直连 性价比 语音 视频 多模态 省额度',
+  'Lovart':'画图 绘图 生图 做图 海报 设计 平面设计 付费',
+  'Codex':'写代码 编程 开发 openai gpt mcp 自动化 建站',
+  '滴滴打车 MCP（及多软件 MCP 生态）':'打车 叫车 接软件 插件 工具调用 自动化',
+  'Computer Use':'操控电脑 自动操作 点鼠标 自动化 替代mcp',
+  'Awwwards':'网页设计 审美 找灵感 参考站 酷站 交互设计',
+  'mesh3d':'3d网页 网页设计 审美 找灵感 立体 动效',
+  'REA（Reverse Engineer Anything）':'逆向 拆解 复刻 开源 代码分析 github',
+  'Suno':'写歌 作曲 编曲 音乐 配乐 做bgm 唱歌 mv 歌曲',
+  '豆包':'字节 聊天 对话 国产 直连 免费 生图 做视频 空镜 特写',
+  '豆包桌面':'豆包客户端 桌面版 电脑版 字节 国产 直连 免费',
+  'Muse':'便宜视频 2元 省钱 做视频 生成视频 试水 mv',
+  'OpenMontage':'自动剪辑 剪视频 开源 剪辑 github',
+  'Seedance 2.5':'字节视频 做视频 生成视频 600元 样片',
+  'Sora':'openai视频 gpt视频 做视频 生成视频 闭源 海外',
+  'LibTV':'做视频 视频工作台 画布 节点 分镜 配音 剪辑 一条龙',
+  '即梦':'字节 画图 生图 做视频 视觉创作 国产',
+  '剪映':'剪辑 剪视频 加字幕 后期 成片 免费',
+  'FishAudio':'配音 克隆声音 变声 朗读 旁白 tts 声音',
+  '飞影数字人':'数字人 口播 对口型 虚拟主播 出镜 mcp 国产',
+  'Remotion（代码替代 AE · 一键切 14 种包装）':'剪辑 包装 特效 替代ae 动画 代码剪视频 开源',
+  'Vibe Coding':'氛围编程 写代码 做网页 零基础编程 建站',
+  'GitHub':'代码托管 存档 备份 发布网页 免费托管 开源',
+  'DeepSeek':'深度求索 开源 国产 直连 免费 写代码 推理 性价比',
+  'ESP32':'硬件 单片机 开发板 芯片 物联网 传感器',
+  '树莓派':'硬件 单板电脑 小电脑 嵌入式 开源硬件',
+  'Moji 2（硬件小机器人）':'小机器人 实体机器人 语音聊天 桌宠 赛博灵宠 闪光灯 硬件',
+  'weiyu-vibevideo-skills':'喂鱼 剪辑技能 自动剪辑 skills 开源 github',
+  'VibeMotion':'代码动画 动效 动画 开源 小普'
+};
+function getToolHaystack(x){
+  return (x.name+' '+x.desc+' '+x.cat+' '+x.day+' '+(x.note||'')+' '+(TOOL_SYNONYMS[x.name]||'')).toLowerCase();
+}
+function matchToolQuery(x, raw){
+  const s=(raw||'').trim().toLowerCase();
+  if(!s) return true;
+  const hay=getToolHaystack(x);
+  if(hay.includes(s)) return true;
+  const parts=s.split(/\s+/).filter(Boolean);
+  if(parts.length>1 && parts.every(p=>hay.includes(p))) return true;
+  return false;
+}
+function findMatchedReason(x, raw){
+  const s=(raw||'').trim().toLowerCase();
+  if(!s) return '';
+  if(x.name.toLowerCase().includes(s)) return '';
+  const syn=(TOOL_SYNONYMS[x.name]||'');
+  const synTokens=syn.split(/\s+/).filter(Boolean);
+  const hitSyn=synTokens.find(t=>t.toLowerCase().includes(s)||s.includes(t.toLowerCase()));
+  if(hitSyn) return '用途：'+hitSyn;
+  const d=x.desc||'';
+  const idx=d.toLowerCase().indexOf(s);
+  if(idx>=0){
+    const st=Math.max(0,idx-5), ed=Math.min(d.length,idx+s.length+8);
+    return '…'+d.slice(st,ed)+'…';
+  }
+  return '';
+}
 function renderTools(){
   const m=new Map();
   DATA.forEach((x,i)=>{ x._i=i+1; if(!m.has(x.day)) m.set(x.day,[]); m.get(x.day).push(x); });
   const s=q.value.trim().toLowerCase();
   let shown=0, html='';
   for(const [day,arr] of m){
-    const vis=arr.filter(x=>(curCat==='all'||x.cat===curCat)&&(!s||(x.name+x.desc+x.cat+x.day+(x.note||'')).toLowerCase().includes(s)));
+    const vis=arr.filter(x=>(curCat==='all'||x.cat===curCat)&&matchToolQuery(x, s));
     if(!vis.length) continue; shown+=vis.length;
     html+=`<div class="day-grp"><div class="day-h"><h3>${day}</h3><span class="count">${vis.length} 项</span></div><div class="grid">`;
     for(const x of vis){
@@ -4676,13 +4753,15 @@ function getSuggestTools(raw){
   if(!s) return [];
   const scored=[];
   for(const x of DATA){
+    if(!matchToolQuery(x, s)) continue;
     const nm=x.name, nml=nm.toLowerCase();
-    const hay=(nm+' '+x.desc+' '+x.cat+' '+(x.note||'')).toLowerCase();
-    if(!hay.includes(s)) continue;
+    const syn=(TOOL_SYNONYMS[nm]||'').toLowerCase();
     let sc=1;
-    if(nml===s) sc=4;
-    else if(nml.startsWith(s)) sc=3;
-    else if(nml.includes(s)) sc=2;
+    if(nml===s) sc=5;
+    else if(nml.startsWith(s)) sc=4;
+    else if(nml.includes(s)) sc=3;
+    else if(syn.includes(s)) sc=2.5;
+    else if((x.desc||'').toLowerCase().includes(s)) sc=2;
     scored.push({x, sc, len:nm.length});
   }
   scored.sort((a,b)=>(b.sc-a.sc)||(a.len-b.len));
@@ -4706,8 +4785,10 @@ function renderSearchDropdown(){
     qHistList.innerHTML=sugs.map(x=>{
       const escName=escHtml(x.name);
       const badge=x.note&&x.note.startsWith('大模型')?x.note:x.cat;
+      const reason=findMatchedReason(x, raw);
+      const reasonHtml=reason?`<span class="sh-sug-sub">${hlMatch(reason, raw)}</span>`:'';
       return `<div class="sh-row" data-sh-sug="${escName}">
-        <span class="sh-term"><span class="sh-ico">🔎</span><span>${hlMatch(x.name, raw)}</span></span>
+        <span class="sh-term"><span class="sh-ico">🔎</span><span>${hlMatch(x.name, raw)}</span>${reasonHtml}</span>
         <span class="sh-sug-tag">${escHtml(badge)}</span>
       </div>`;
     }).join('');
