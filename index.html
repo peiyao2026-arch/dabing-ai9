@@ -120,10 +120,10 @@
     to{opacity:1;transform:translateY(0) scale(1)}
   }
 
-  .c4-scene.t-green {--c4-bd:#10b981;--c4-sbd:#6ee7b7;--c4-grad:linear-gradient(135deg,#34d399,#2dd4bf);--c4-soft:#f0fdf7;--c4-pbg:#d1fae5;--c4-ink:#047857;--c4-sh:rgba(16,185,129,.22)}
-  .c4-scene.t-purple{--c4-bd:#7c3aed;--c4-sbd:#c4b5fd;--c4-grad:linear-gradient(135deg,#a78bfa,#818cf8);--c4-soft:#f6f3ff;--c4-pbg:#ede9fe;--c4-ink:#6d28d9;--c4-sh:rgba(124,58,237,.22)}
-  .c4-scene.t-orange{--c4-bd:#f97316;--c4-sbd:#fdba74;--c4-grad:linear-gradient(135deg,#fb923c,#fbbf24);--c4-soft:#fff8f1;--c4-pbg:#ffedd5;--c4-ink:#c2410c;--c4-sh:rgba(249,115,22,.22)}
-  .c4-scene.t-blue  {--c4-bd:#2563eb;--c4-sbd:#93c5fd;--c4-grad:linear-gradient(135deg,#38bdf8,#60a5fa);--c4-soft:#f2f8ff;--c4-pbg:#dbeafe;--c4-ink:#1d4ed8;--c4-sh:rgba(37,99,235,.22)}
+  .c4-scene.t-green {--c4-bd:#10b981;--c4-sbd:#6ee7b7;--c4-edge:#059669;--c4-grad:linear-gradient(150deg,#2dd4bf 0%,#10b981 100%);--c4-pale:#e6fbf4;--c4-soft:#ecfdf5;--c4-back-bg:#ecfdf5;--c4-pbg:#d1fae5;--c4-ink:#047857;--c4-sh:rgba(16,185,129,.24);--c4-ring:rgba(16,185,129,.26)}
+  .c4-scene.t-purple{--c4-bd:#8b5cf6;--c4-sbd:#c4b5fd;--c4-edge:#6d28d9;--c4-grad:linear-gradient(150deg,#a78bfa 0%,#7c3aed 100%);--c4-pale:#f1ebff;--c4-soft:#f5f3ff;--c4-back-bg:#f5f3ff;--c4-pbg:#ede9fe;--c4-ink:#5b21b6;--c4-sh:rgba(124,58,237,.24);--c4-ring:rgba(139,92,246,.26)}
+  .c4-scene.t-orange{--c4-bd:#f97316;--c4-sbd:#fdba74;--c4-edge:#ea580c;--c4-grad:linear-gradient(150deg,#fb923c 0%,#f59e0b 100%);--c4-pale:#fff1e2;--c4-soft:#fff7ed;--c4-back-bg:#fff7ed;--c4-pbg:#ffedd5;--c4-ink:#c2410c;--c4-sh:rgba(249,115,22,.24);--c4-ring:rgba(249,115,22,.26)}
+  .c4-scene.t-blue  {--c4-bd:#3b82f6;--c4-sbd:#93c5fd;--c4-edge:#2563eb;--c4-grad:linear-gradient(150deg,#38bdf8 0%,#3b82f6 100%);--c4-pale:#e6f2ff;--c4-soft:#eff6ff;--c4-back-bg:#eff6ff;--c4-pbg:#dbeafe;--c4-ink:#1d4ed8;--c4-sh:rgba(37,99,235,.24);--c4-ring:rgba(59,130,246,.26)}
 
   .c4-card{
     position:relative;width:100%;height:100%;
@@ -132,15 +132,15 @@
     cursor:pointer;
   }
   .c4-scene:hover .c4-card:not(.flipped){
-    transform:translateY(-8px) rotateY(9deg) scale(1.015);
+    transform:translateY(-7px) rotateY(8deg) rotateZ(-0.8deg) scale(1.015);
   }
   .c4-card.peeking:not(.flipped){
     animation:c4Peek 1.05s cubic-bezier(.34,1.35,.64,1);
   }
   @keyframes c4Peek{
     0%  {transform:translateY(0) rotateY(0deg)}
-    38% {transform:translateY(-7px) rotateY(15deg) rotateZ(-.5deg)}
-    62% {transform:translateY(-5px) rotateY(11deg) rotateZ(-.25deg)}
+    38% {transform:translateY(-7px) rotateY(14deg) rotateZ(-.5deg)}
+    62% {transform:translateY(-5px) rotateY(10deg) rotateZ(-.25deg)}
     100%{transform:translateY(0) rotateY(0deg)}
   }
   .c4-card.flipped{transform:rotateY(180deg) !important}
@@ -148,24 +148,45 @@
   .c4-face{
     position:absolute;inset:0;
     backface-visibility:hidden;-webkit-backface-visibility:hidden;
-    border-radius:16px;background:#ffffff;overflow:hidden;
+    border-radius:18px;background:#ffffff;overflow:hidden;
     display:flex;flex-direction:column;
   }
 
-  /* Front Face */
+  /* Front Face — Plan B Collectible Card (Light Top + Vivid Color Middle + Light Bottom + Style 1 Bezier Curl) */
   .c4-front{
-    border:1.5px solid var(--c4-sbd);
-    box-shadow:0 5px 16px rgba(15,23,42,.06);
+    background:var(--c4-pale);
+    border:2px solid var(--c4-bd);
+    box-shadow:0 5px 0 var(--c4-edge), 0 12px 22px rgba(15,23,42,.10);
     transition:border-color .2s,box-shadow .22s;
   }
-  .c4-scene:hover .c4-front,
+  .c4-scene:hover .c4-card:not(.flipped) .c4-front,
   .c4-card.peeking .c4-front{
-    border-color:var(--c4-bd);
-    box-shadow:0 14px 28px var(--c4-sh);
+    box-shadow:0 9px 0 var(--c4-edge), 0 18px 28px var(--c4-sh);
   }
+  .c4-card.is-selected .c4-front{
+    border:2.5px solid var(--c4-ink);
+    box-shadow:0 5px 0 var(--c4-ink), 0 0 0 4px var(--c4-ring), 0 14px 26px var(--c4-sh);
+  }
+  .c4-inner-frame{
+    position:absolute;inset:5px;border-radius:13px;pointer-events:none;z-index:2;
+    border:1.5px solid rgba(255,255,255,.78);
+  }
+  .c4-no{
+    position:absolute;top:10px;left:11px;z-index:5;
+    font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:900;letter-spacing:.04em;
+    padding:2px 7px;border-radius:6px;background:#ffffff;color:var(--c4-ink);border:1px solid var(--c4-bd);
+    pointer-events:none;
+  }
+  .c4-sel-badge{
+    position:absolute;top:9px;right:11px;z-index:6;
+    font-size:10.5px;font-weight:900;padding:2.5px 8px;border-radius:999px;
+    background:#ffffff;color:var(--c4-ink);border:1.5px solid var(--c4-bd);
+    box-shadow:0 3px 8px rgba(15,23,42,.14);display:none;pointer-events:none;
+  }
+  .c4-card.is-selected .c4-sel-badge{display:inline-flex;align-items:center;gap:2px}
   .c4-sheen{
     position:absolute;inset:0;pointer-events:none;z-index:4;
-    background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.72) 48%,transparent 74%);
+    background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.55) 48%,transparent 74%);
     transform:translateX(-130%);
   }
   .c4-card.peeking .c4-sheen,
@@ -177,46 +198,68 @@
     to{transform:translateX(130%)}
   }
   .c4-head{
-    width:100%;padding:12px 10px;background:var(--c4-grad);color:#ffffff;
-    font-size:15.2px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;
-    white-space:nowrap;
+    width:100%;padding:36px 10px 9px;background:var(--c4-pale);color:var(--c4-ink);
+    font-size:15.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;
+    white-space:nowrap;position:relative;z-index:2;
   }
-  .c4-inner{
-    flex:1;padding:24px 14px 16px;
-    display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
-    background:linear-gradient(180deg,#ffffff 60%,var(--c4-soft) 100%);
-    position:relative;
+  .c4-mid-stage{
+    flex:1;margin:0 10px;border-radius:14px;padding:14px 12px 12px;
+    background:radial-gradient(circle at 20% 18%, rgba(255,255,255,.28) 0%, transparent 48%), var(--c4-grad);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+    text-align:center;position:relative;z-index:2;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
   }
-  .c4-svg{width:76px;height:76px;transition:transform .22s}
-  .c4-scene:hover .c4-svg,
-  .c4-card.peeking .c4-svg{transform:scale(1.08) translateY(-2px)}
-  .c4-mid{display:flex;flex-direction:column;align-items:center;gap:10px}
-  .c4-sub{font-size:13.2px;color:#334155;font-weight:700;line-height:1.45}
-  .c4-foot{font-size:11.8px;font-weight:800;padding:3.5px 12px;border-radius:999px;background:var(--c4-pbg);color:var(--c4-ink)}
+  .c4-ico-disc{
+    width:82px;height:82px;border-radius:50%;background:#ffffff;
+    box-shadow:0 0 0 5px rgba(255,255,255,.26), 0 8px 18px rgba(15,23,42,.16);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .28s cubic-bezier(.34,1.6,.64,1);
+  }
+  .c4-scene:hover .c4-ico-disc,
+  .c4-card.peeking .c4-ico-disc{transform:scale(1.07) translateY(-2px)}
+  .c4-svg{width:54px;height:54px;display:block}
+  .c4-mid{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .c4-sub{font-size:13px;color:#ffffff;font-weight:800;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.10)}
+  .c4-foot{font-size:11.2px;font-weight:800;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.24);color:#ffffff}
+  .c4-bot-zone{
+    padding:11px 36px 13px 12px;background:var(--c4-pale);text-align:center;position:relative;z-index:2;
+  }
   .c4-draw-btn{
-    width:100%;padding:8px 10px;border-radius:11px;
-    border:1.5px solid var(--c4-sbd);background:#ffffff;color:var(--c4-ink);
-    font-size:12.4px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    width:100%;padding:7.5px 10px;border-radius:999px;
+    border:1.5px solid var(--c4-bd);background:#ffffff;color:var(--c4-ink);
+    font-size:12.2px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:5px;
     transition:all .2s;
   }
   .c4-scene:hover .c4-draw-btn,
   .c4-card.peeking .c4-draw-btn{
-    background:var(--c4-grad);border-color:transparent;color:#ffffff;
+    background:var(--c4-ink);border-color:var(--c4-ink);color:#ffffff;
     box-shadow:0 5px 14px var(--c4-sh);
   }
-  .c4-corner{
-    position:absolute;right:0;bottom:0;width:16px;height:16px;
-    background:linear-gradient(135deg,transparent 48%,var(--c4-sbd) 50%,var(--c4-pbg) 100%);
-    border-top-left-radius:6px;opacity:.85;transition:all .2s;pointer-events:none;
+  /* Style 1: Smooth Vector Bezier Pure-White Page Curl */
+  .c4-curl-svg{
+    position:absolute;right:0;bottom:0;z-index:8;pointer-events:none;
+    width:34px;height:34px;transform-origin:100% 100%;
+    transition:transform .32s cubic-bezier(.22,1.2,.36,1);
+    animation:c4CurlWave 3.4s ease-in-out infinite;
+    animation-delay:var(--cdelay, 0s);
   }
-  .c4-scene:hover .c4-corner,
-  .c4-card.peeking .c4-corner{width:22px;height:22px;opacity:1}
+  .c4-scene:hover .c4-card:not(.flipped) .c4-curl-svg,
+  .c4-card.peeking .c4-curl-svg{
+    animation:none;
+    transform:scale(1.38);
+  }
+  @keyframes c4CurlWave{
+    0%,58%,100%{transform:scale(.92)}
+    74%{transform:scale(1.18)}
+    88%{transform:scale(.96)}
+  }
 
-  /* Back Face */
+  /* Back Face (Soft Pastel Base + Crisp White Step Cards) */
   .c4-back{
     transform:rotateY(180deg);
-    border:2.5px solid var(--c4-bd);
-    box-shadow:0 12px 26px var(--c4-sh);
+    border:2px solid var(--c4-bd);
+    background:var(--c4-back-bg);
+    box-shadow:0 5px 0 var(--c4-edge), 0 12px 26px var(--c4-sh);
     cursor:default;
   }
   .c4-b-head{
@@ -233,7 +276,7 @@
   }
   .c4-b-ret:hover{transform:scale(1.05);box-shadow:0 2px 7px rgba(15,23,42,.24)}
   .c4-b-body{
-    flex:1;padding:10px 10px 11px;background:#ffffff;
+    flex:1;padding:10px 10px 11px;background:var(--c4-back-bg);
     display:flex;flex-direction:column;justify-content:space-between;gap:8px;
     overflow-y:auto;
   }
@@ -253,12 +296,12 @@
   .c4-b-steps{display:flex;flex-direction:column;gap:6px;margin-top:6px}
   .c4-b-step{
     display:flex;align-items:flex-start;gap:7px;padding:7px 8px;
-    border-radius:10px;border:1.5px solid #e2e8f0;background:#f8fafc;
+    border-radius:10px;border:1.5px solid rgba(148,163,184,.36);background:#ffffff;
     text-align:left;transition:.15s;
   }
   .c4-b-step.pickable{cursor:pointer}
-  .c4-b-step.pickable:hover{border-color:var(--c4-sbd)}
-  .c4-b-step.picked{background:var(--c4-soft);border-color:var(--c4-bd)}
+  .c4-b-step.pickable:hover{border-color:var(--c4-bd)}
+  .c4-b-step.picked{background:#ffffff;border-color:var(--c4-bd);box-shadow:0 0 0 2px var(--c4-ring)}
   .c4-b-num{
     flex-shrink:0;width:20px;height:20px;border-radius:999px;
     background:var(--c4-grad);color:#ffffff;font-size:10.5px;font-weight:900;
@@ -1592,7 +1635,7 @@
     100%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
   }
   @media(prefers-reduced-motion:reduce){
-    .dock-launcher,.dock-launcher::before,.dl-sheen,.dl-arrow,.dl-beacon-bob,.dl-ring-pulse,.bot-svg,.eyes-idle,.dstar,.bot-qmark{animation:none !important}
+    .dock-launcher,.dock-launcher::before,.dl-sheen,.dl-arrow,.dl-beacon-bob,.dl-ring-pulse,.bot-svg,.eyes-idle,.dstar,.bot-qmark,.c4-curl-svg{animation:none !important}
   }
 </style>
 </head>
@@ -1638,17 +1681,28 @@
           <div class="c4-scene t-green deal" style="animation-delay:0ms">
             <div class="c4-card" data-c4="beginner">
               <div class="c4-face c4-front">
+                <div class="c4-inner-frame"></div>
+                <span class="c4-no">NO.01</span>
+                <span class="c4-sel-badge">✓ 我的路线</span>
                 <div class="c4-sheen"></div>
                 <div class="c4-head"><span>🌱 零基础小白</span></div>
-                <div class="c4-inner">
-                  <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="52" rx="13" ry="6.5" fill="#f59e0b" stroke="#181c25" stroke-width="2.8"/><path d="M32 50V26" stroke="#181c25" stroke-width="3" stroke-linecap="round"/><path d="M32 34C22 34 14 27 14 17C23 17 31 23 32 34Z" fill="#4ade80" stroke="#181c25" stroke-width="2.8" stroke-linejoin="round"/><path d="M32 29C41 29 50 22 50 13C41 13 33 19 32 29Z" fill="#22c55e" stroke="#181c25" stroke-width="2.8" stroke-linejoin="round"/></svg>
+                <div class="c4-mid-stage">
+                  <div class="c4-ico-disc">
+                    <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="52" rx="13" ry="6.5" fill="#f59e0b" stroke="#181c25" stroke-width="2.8"/><path d="M32 50V26" stroke="#181c25" stroke-width="3" stroke-linecap="round"/><path d="M32 34C22 34 14 27 14 17C23 17 31 23 32 34Z" fill="#4ade80" stroke="#181c25" stroke-width="2.8" stroke-linejoin="round"/><path d="M32 29C41 29 50 22 50 13C41 13 33 19 32 29Z" fill="#22c55e" stroke="#181c25" stroke-width="2.8" stroke-linejoin="round"/></svg>
+                  </div>
                   <div class="c4-mid">
                     <span class="c4-sub">按需挑 1 个或零安装起步</span>
                     <span class="c4-foot">生机绿 · 零压力</span>
                   </div>
-                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
-                  <div class="c4-corner"></div>
                 </div>
+                <div class="c4-bot-zone">
+                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
+                </div>
+                <svg class="c4-curl-svg" style="--cdelay:0s" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <defs><filter id="c4cs-g" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="-1.5" dy="-1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.16"/></filter></defs>
+                  <path d="M40 40 L40 8 Q26 26 8 40 Z" fill="#a7f3d0"/>
+                  <path d="M8 40 C16 32 18 22 16 14 C24 16 32 16 40 8 C30 22 22 30 8 40 Z" fill="#ffffff" stroke="#10b981" stroke-opacity="0.32" stroke-width="0.9" filter="url(#c4cs-g)"/>
+                </svg>
               </div>
               <div class="c4-face c4-back" data-c4-back="beginner"></div>
             </div>
@@ -1658,17 +1712,28 @@
           <div class="c4-scene t-purple deal" style="animation-delay:80ms">
             <div class="c4-card" data-c4="mv">
               <div class="c4-face c4-front">
+                <div class="c4-inner-frame"></div>
+                <span class="c4-no">NO.02</span>
+                <span class="c4-sel-badge">✓ 我的路线</span>
                 <div class="c4-sheen"></div>
                 <div class="c4-head"><span>🎵 音乐与 AI MV</span></div>
-                <div class="c4-inner">
-                  <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><path d="M14 34V30C14 20 22 12 32 12C42 12 50 20 50 30V34" stroke="#181c25" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="31" width="10" height="19" rx="5" fill="#8b5cf6" stroke="#181c25" stroke-width="2.8"/><rect x="44" y="31" width="10" height="19" rx="5" fill="#8b5cf6" stroke="#181c25" stroke-width="2.8"/><path d="M30 43V27L41 24V39" stroke="#181c25" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="43.5" r="4.5" fill="#f43f5e" stroke="#181c25" stroke-width="2.6"/><circle cx="37.5" cy="39.5" r="4.5" fill="#fbbf24" stroke="#181c25" stroke-width="2.6"/></svg>
+                <div class="c4-mid-stage">
+                  <div class="c4-ico-disc">
+                    <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><path d="M14 34V30C14 20 22 12 32 12C42 12 50 20 50 30V34" stroke="#181c25" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="31" width="10" height="19" rx="5" fill="#8b5cf6" stroke="#181c25" stroke-width="2.8"/><rect x="44" y="31" width="10" height="19" rx="5" fill="#8b5cf6" stroke="#181c25" stroke-width="2.8"/><path d="M30 43V27L41 24V39" stroke="#181c25" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="43.5" r="4.5" fill="#f43f5e" stroke="#181c25" stroke-width="2.6"/><circle cx="37.5" cy="39.5" r="4.5" fill="#fbbf24" stroke="#181c25" stroke-width="2.6"/></svg>
+                  </div>
                   <div class="c4-mid">
                     <span class="c4-sub">Suno 写歌 ＋ 2 元平替出片</span>
                     <span class="c4-foot">星光紫 · 音画创作</span>
                   </div>
-                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
-                  <div class="c4-corner"></div>
                 </div>
+                <div class="c4-bot-zone">
+                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
+                </div>
+                <svg class="c4-curl-svg" style="--cdelay:.75s" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <defs><filter id="c4cs-p" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="-1.5" dy="-1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.16"/></filter></defs>
+                  <path d="M40 40 L40 8 Q26 26 8 40 Z" fill="#ddd6fe"/>
+                  <path d="M8 40 C16 32 18 22 16 14 C24 16 32 16 40 8 C30 22 22 30 8 40 Z" fill="#ffffff" stroke="#8b5cf6" stroke-opacity="0.32" stroke-width="0.9" filter="url(#c4cs-p)"/>
+                </svg>
               </div>
               <div class="c4-face c4-back" data-c4-back="mv"></div>
             </div>
@@ -1678,17 +1743,28 @@
           <div class="c4-scene t-orange deal" style="animation-delay:160ms">
             <div class="c4-card" data-c4="media">
               <div class="c4-face c4-front">
+                <div class="c4-inner-frame"></div>
+                <span class="c4-no">NO.03</span>
+                <span class="c4-sel-badge">✓ 我的路线</span>
                 <div class="c4-sheen"></div>
                 <div class="c4-head"><span>📱 自媒体起号</span></div>
-                <div class="c4-inner">
-                  <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><rect x="10" y="16" width="44" height="34" rx="10" fill="#fb7185" stroke="#181c25" stroke-width="2.8"/><path d="M27 25L41 33L27 41V25Z" fill="#ffffff" stroke="#181c25" stroke-width="2.8" stroke-linejoin="round"/><path d="M51 9L52.8 13.2L57 15L52.8 16.8L51 21L49.2 16.8L45 15L49.2 13.2L51 9Z" fill="#facc15" stroke="#181c25" stroke-width="2" stroke-linejoin="round"/></svg>
+                <div class="c4-mid-stage">
+                  <div class="c4-ico-disc">
+                    <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><rect x="10" y="16" width="44" height="34" rx="10" fill="#fb7185" stroke="#181c25" stroke-width="2.8"/><path d="M27 25L41 33L27 41V25Z" fill="#ffffff" stroke="#181c25" stroke-width="2.8" stroke-linejoin="round"/><path d="M51 9L52.8 13.2L57 15L52.8 16.8L51 21L49.2 16.8L45 15L49.2 13.2L51 9Z" fill="#facc15" stroke="#181c25" stroke-width="2" stroke-linejoin="round"/></svg>
+                  </div>
                   <div class="c4-mid">
                     <span class="c4-sub">门头改造 ＋ 60 秒稿 ＋ 剪辑</span>
                     <span class="c4-foot">活力橙 · 爆款变现</span>
                   </div>
-                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
-                  <div class="c4-corner"></div>
                 </div>
+                <div class="c4-bot-zone">
+                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
+                </div>
+                <svg class="c4-curl-svg" style="--cdelay:1.5s" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <defs><filter id="c4cs-o" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="-1.5" dy="-1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.16"/></filter></defs>
+                  <path d="M40 40 L40 8 Q26 26 8 40 Z" fill="#fed7aa"/>
+                  <path d="M8 40 C16 32 18 22 16 14 C24 16 32 16 40 8 C30 22 22 30 8 40 Z" fill="#ffffff" stroke="#f97316" stroke-opacity="0.32" stroke-width="0.9" filter="url(#c4cs-o)"/>
+                </svg>
               </div>
               <div class="c4-face c4-back" data-c4-back="media"></div>
             </div>
@@ -1698,17 +1774,28 @@
           <div class="c4-scene t-blue deal" style="animation-delay:240ms">
             <div class="c4-card" data-c4="maker">
               <div class="c4-face c4-front">
+                <div class="c4-inner-frame"></div>
+                <span class="c4-no">NO.04</span>
+                <span class="c4-sel-badge">✓ 我的路线</span>
                 <div class="c4-sheen"></div>
                 <div class="c4-head"><span>🤖 零代码软硬件</span></div>
-                <div class="c4-inner">
-                  <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><path d="M32 19V12" stroke="#181c25" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="9.5" r="3.8" fill="#fbbf24" stroke="#181c25" stroke-width="2.6"/><rect x="7" y="29" width="7" height="14" rx="3.5" fill="#60a5fa" stroke="#181c25" stroke-width="2.6"/><rect x="50" y="29" width="7" height="14" rx="3.5" fill="#60a5fa" stroke="#181c25" stroke-width="2.6"/><rect x="13" y="19" width="38" height="33" rx="12" fill="#f8fafc" stroke="#181c25" stroke-width="2.8"/><rect x="19" y="25" width="26" height="16" rx="7" fill="#1e293b" stroke="#181c25" stroke-width="2.2"/><circle cx="26.5" cy="33" r="3.2" fill="#38bdf8"/><circle cx="37.5" cy="33" r="3.2" fill="#38bdf8"/><path d="M27.5 46.5C29.5 48.2 34.5 48.2 36.5 46.5" stroke="#181c25" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <div class="c4-mid-stage">
+                  <div class="c4-ico-disc">
+                    <svg class="c4-svg" viewBox="0 0 64 64" fill="none"><path d="M32 19V12" stroke="#181c25" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="9.5" r="3.8" fill="#fbbf24" stroke="#181c25" stroke-width="2.6"/><rect x="7" y="29" width="7" height="14" rx="3.5" fill="#60a5fa" stroke="#181c25" stroke-width="2.6"/><rect x="50" y="29" width="7" height="14" rx="3.5" fill="#60a5fa" stroke="#181c25" stroke-width="2.6"/><rect x="13" y="19" width="38" height="33" rx="12" fill="#f8fafc" stroke="#181c25" stroke-width="2.8"/><rect x="19" y="25" width="26" height="16" rx="7" fill="#1e293b" stroke="#181c25" stroke-width="2.2"/><circle cx="26.5" cy="33" r="3.2" fill="#38bdf8"/><circle cx="37.5" cy="33" r="3.2" fill="#38bdf8"/><path d="M27.5 46.5C29.5 48.2 34.5 48.2 36.5 46.5" stroke="#181c25" stroke-width="2.4" stroke-linecap="round"/></svg>
+                  </div>
                   <div class="c4-mid">
                     <span class="c4-sub">开源魔改网页 ＋ ESP32</span>
                     <span class="c4-foot">科技蓝 · 软硬通吃</span>
                   </div>
-                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
-                  <div class="c4-corner"></div>
                 </div>
+                <div class="c4-bot-zone">
+                  <div class="c4-draw-btn"><span>↻ 点击翻牌看步骤</span></div>
+                </div>
+                <svg class="c4-curl-svg" style="--cdelay:2.25s" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <defs><filter id="c4cs-b" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="-1.5" dy="-1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.16"/></filter></defs>
+                  <path d="M40 40 L40 8 Q26 26 8 40 Z" fill="#bfdbfe"/>
+                  <path d="M8 40 C16 32 18 22 16 14 C24 16 32 16 40 8 C30 22 22 30 8 40 Z" fill="#ffffff" stroke="#3b82f6" stroke-opacity="0.32" stroke-width="0.9" filter="url(#c4cs-b)"/>
+                </svg>
               </div>
               <div class="c4-face c4-back" data-c4-back="maker"></div>
             </div>
@@ -3160,6 +3247,8 @@ let state={
   mistakes:[],      // {id, stageId, stageName, wrong, tip}
   tools:{},
   days:{},
+  persona:'',       // persisted selected camp ('beginner'|'mv'|'media'|'maker')
+  budget:'free',    // persisted budget ('free'|'paid')
   flags:{coachCopied:false, promptCopied:false, modelViewed:false}
 };
 try{
@@ -3170,6 +3259,8 @@ try{
       streak:s.streak||0, bestStreak:s.bestStreak||0,
       mistakes:Array.isArray(s.mistakes)?s.mistakes:[],
       tools:s.tools||{}, days:s.days||{},
+      persona:typeof s.persona==='string'?s.persona:'',
+      budget:s.budget==='paid'?'paid':'free',
       flags:Object.assign({coachCopied:false,promptCopied:false,modelViewed:false}, s.flags||{})
     };
   }
@@ -4549,7 +4640,8 @@ lb.addEventListener('click',e=>{ if(e.target===lb) lb.classList.remove('open'); 
 document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') lb.classList.remove('open'); else if(e.key==='ArrowLeft') openLb(lbIdx-1); else if(e.key==='ArrowRight') openLb(lbIdx+1); });
 
 /* ==================== First-Screen 4-Color Identity Camp (3D Flip Cards, One at a Time) ==================== */
-let topPersona='beginner', topBudget='free';
+let topPersona=state.persona||'beginner', topBudget=state.budget||'free';
+if(state.persona && PF_DEFAULT_STAGE[state.persona]) activePracticeId=PF_DEFAULT_STAGE[state.persona];
 let c4EverFlipped=false, c4PeekTimer=null, c4PeekIdx=0;
 const C4_ORDER=['beginner','mv','media','maker'];
 const C4_META={
@@ -4558,6 +4650,14 @@ const C4_META={
   media:{title:'📱 自媒体起号', stageId:6, stageName:'第 6 关'},
   maker:{title:'🤖 零代码软硬件', stageId:8, stageName:'第 8 关'}
 };
+function syncPersonaSelected(){
+  document.querySelectorAll('#camp4FlipGrid .c4-card').forEach(c=>{
+    c.classList.toggle('is-selected', !!state.persona && c.dataset.c4===state.persona);
+  });
+  document.querySelectorAll('#topBudget .cb-btn').forEach(x=>{
+    x.classList.toggle('on', x.dataset.tb===topBudget);
+  });
+}
 
 function stopC4Peek(){
   if(c4PeekTimer){ clearInterval(c4PeekTimer); c4PeekTimer=null; }
@@ -4694,13 +4794,19 @@ document.getElementById('camp4FlipGrid').addEventListener('click', e=>{
   c4EverFlipped=true; stopC4Peek();
   document.querySelectorAll('#camp4FlipGrid .c4-card.flipped').forEach(x=>x.classList.remove('flipped'));
   card.classList.add('flipped');
-  topPersona=card.dataset.c4; playSfx('click');
+  topPersona=card.dataset.c4;
+  state.persona=topPersona;
+  if(PF_DEFAULT_STAGE[topPersona]) activePracticeId=PF_DEFAULT_STAGE[topPersona];
+  saveState(); syncPersonaSelected(); renderPracticeHub();
+  playSfx('click');
 });
 
 document.getElementById('topBudget').addEventListener('click', e=>{
   const b=e.target.closest('.cb-btn'); if(!b) return;
   document.querySelectorAll('#topBudget .cb-btn').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); topBudget=b.dataset.tb; playSfx('click'); renderTopCamp4();
+  b.classList.add('on'); topBudget=b.dataset.tb;
+  state.budget=topBudget; saveState();
+  playSfx('click'); renderTopCamp4();
 });
 document.getElementById('foldCamp4Btn').addEventListener('click', function(){
   const c=document.getElementById('camp4Body').classList.toggle('collapsed');
@@ -4838,6 +4944,7 @@ document.addEventListener('keydown', e=>{
 /* Initial Boot */
 syncGlobalUI();
 renderTopCamp4();
+syncPersonaSelected();
 startC4Peek();
 renderGameTab();
 renderPracticeHub();
