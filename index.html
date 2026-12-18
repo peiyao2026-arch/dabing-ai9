@@ -1796,7 +1796,7 @@
     </div>
     <div class="hero-center">
       <h1 class="hero-title"><span class="hl-accent">九炼成钢</span> · 大冰小屋 9 天 AI 课闯关实操营</h1>
-      <p class="hero-sub">玩着闯 8 关懂逻辑 · 独立实操营照着做出来 · 秘籍库随时查 39 个正版工具与 9 天原课</p>
+      <p class="hero-sub">玩着闯 8 关懂逻辑 · 独立实操营照着做出来 · 秘籍库随时查 46 个正版工具与 9 天原课</p>
     </div>
   </div>
 </header>
@@ -1990,7 +1990,7 @@
           <span class="atab-ico">📖</span>
           <div class="atab-txt">
             <div class="atab-title-row"><span class="atab-title">秘籍与工具库</span></div>
-            <div class="atab-sub">39 工具官网 ＋ 修仙榜 ＋ 9 天课件</div>
+            <div class="atab-sub">46 工具官网 ＋ AI 模型榜 ＋ 9 天课件</div>
           </div>
           <span class="atab-cue" aria-hidden="true"><span class="atab-ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></span>
         </button>
@@ -2090,17 +2090,17 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 3: 秘籍与工具库（模型 + 39 工具 + 9 天课件） ==================== -->
+  <!-- ==================== TAB 3: 秘籍与工具库（模型 + 46 工具 + 9 天课件） ==================== -->
   <section class="app-panel" id="panel-library">
     <div class="lib-subtabs" id="libSubtabs">
-      <button type="button" class="lsub-btn on" data-lsub="tools">🧰 39 个正版工具官网 & 费用表</button>
-      <button type="button" class="lsub-btn" data-lsub="models">⚔️ 大模型修仙封神榜 & 思考强度</button>
+      <button type="button" class="lsub-btn on" data-lsub="tools">🧰 46 个正版工具官网 & 费用表</button>
+      <button type="button" class="lsub-btn" data-lsub="models">🏆 AI 大模型排行榜 & 思考强度</button>
       <button type="button" class="lsub-btn" data-lsub="days">📚 9 天原课图文课件（34 张实图）</button>
     </div>
 
     <div class="lib-pane active" id="lib-tools">
       <div class="toolbar">
-        <div class="search"><input id="q" type="text" placeholder="搜索工具名、用途、MCP 或关键词（如 PixPin / Suno / Remotion / 树莓派）…"></div>
+        <div class="search"><input id="q" type="text" placeholder="搜索工具/大模型、用途或关键词（如 Claude / Gemini / Kimi / PixPin / Suno）…"></div>
         <div class="filters" id="filters">
           <button type="button" class="fbtn on" data-cat="all">全部</button>
           <button type="button" class="fbtn" data-cat="效率工具">效率工具</button>
@@ -2137,8 +2137,8 @@
 
     <div class="lib-pane" id="lib-models">
       <div class="model-card">
-        <h3 style="font-size:17px;font-weight:900;margin-bottom:4px">⚔️ 大模型修仙封神榜 & 对话框「思考强度」指南</h3>
-        <p style="font-size:12.8px;color:var(--sub)">点上面 10 阶境界看各家模型定位与分工，点下面 6 档滑块搞懂思考强度怎么省额度</p>
+        <h3 style="font-size:17px;font-weight:900;margin-bottom:4px">🏆 AI 大模型排行榜（Top 1～10）& 对话框「思考强度」指南</h3>
+        <p style="font-size:12.8px;color:var(--sub)">按综合实力从 Top 1 到 Top 10 排列，点上面看各家模型定位与分工，点下面 6 档滑块搞懂思考强度怎么省额度</p>
         <div class="tier-tabs" id="tierTabs"></div>
         <div class="tier-detail" id="tierDetail"></div>
         <div class="mode-row">
@@ -2653,8 +2653,15 @@ const DATA=[
  {day:'第 1 天 · 零基础装备与 Agent 入门',time:'10:44',sec:644,name:'沉浸式翻译',cat:'效率工具',bar:'#e0a52e',desc:'浏览器翻译插件，网页双语对照显示，看外语站点、读英文资料不用逐句复制翻译。',note:''},
  {day:'第 1 天 · 零基础装备与 Agent 入门',time:'12:50',sec:770,name:'微信输入法（含豆包语音替代）',cat:'效率工具',bar:'#e0a52e',desc:'微信出品的输入法，主打语音输入——说话即出字，把打字的门槛降到零，实测多个输入场景。讲师口播（09:05）补充：用豆包语音输入也可以替代。',note:''},
  {day:'第 1 天 · 零基础装备与 Agent 入门',time:'14:15',sec:855,name:'PixPin',cat:'效率工具',bar:'#e0a52e',desc:'截图 + 标注工具，可滚动长截图、批量截图并在图上画线框标注，方便把问题"截下来发给 AI 看"。',note:''},
- {day:'第 1 天 · 零基础装备与 Agent 入门',time:'14:41',sec:881,name:'Grok Bot',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'xAI 的 AI 助手，课程用它演示"创建专属 Bot"：定时推送 AI 日报、大白话伴读、续火花、手机远程操控电脑、多 Bot 群聊（含 14:54 手机端照片私密访问等权限设置）。',note:''},
+ {day:'第 1 天 · 零基础装备与 Agent 入门',time:'14:41',sec:881,name:'Grok Bot',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 6，xAI 的 AI 助手，课程用它演示"创建专属 Bot"：定时推送 AI 日报、大白话伴读、续火花、手机远程操控电脑、多 Bot 群聊（含 14:54 手机端照片私密访问等权限设置）。',note:'大模型 Top 6'},
  // 第2天
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'Claude',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 1，Anthropic 旗舰大模型，在代码理解、长程架构规划、细腻写作与复杂 Agent 协作上稳居第一梯队。',note:'大模型 Top 1'},
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'OpenAI（ChatGPT）',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 2，通用对话、深度推理、生图与语音交互都很全面，也是 Codex 编程与 Sora 视频背后的核心模型家族。',note:'大模型 Top 2'},
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'Gemini',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 3，Google 旗舰原生多模态大模型，可直接看懂长视频、音频、图片与超长文档，也是 Antigravity 等工具的核心底座。',note:'大模型 Top 3'},
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'Kimi',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 4，月之暗面出品，强项是超长上下文阅读与联网深度搜索，扔进去几十页 PDF、论文或财报也能快速抓重点。',note:'大模型 Top 4'},
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'Qwen（通义千问）',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 5，阿里开源与在线兼备的强力模型家族，中文理解、长文档归纳与代码生成都很均衡，开源社区生态丰富。',note:'大模型 Top 5'},
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'GLM（智谱清言）',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 8，智谱 AI 推出的国产主力大模型，擅长中文问答、文档处理、代码辅助与工具调用，国内直连稳定好用。',note:'大模型 Top 8'},
+  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'18:35',sec:1115,name:'MiniMax',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'AI 大模型排行榜 Top 9，国产高性价比全能大模型，主打轻量高速、长文本与语音/视频多模态，日常办公和个人 Agent 接入都很省额度。',note:'大模型 Top 9'},
  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'20:39',sec:1239,name:'Lovart',cat:'图片 / 视频',bar:'#ec4899',desc:'AI 绘图工具；讲师盘点 9 天课学员购买的付费工具清单时提及（偶尔做绘图会用到 Lovart）。',note:'口播提及'},
  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'23:11',sec:1391,name:'Codex',cat:'编程 / 开发',bar:'#8b5cf6',desc:'OpenAI（GPT 所属公司）的编程 Agent，课程用它接入各种 MCP（如滴滴打车）、自动剪辑、以及后面做 Vibe Coding 开发。',note:''},
  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'23:07',sec:1387,name:'滴滴打车 MCP（及多软件 MCP 生态）',cat:'AI 助手 / Agent',bar:'#2f6fed',desc:'以滴滴打车为例演示 MCP：在 AI 里一句话叫车、散场送客。口播补充还可接入支付宝订单（18:00）、高德地图（18:04），以及飞书、GitHub、达芬奇、Figma（23:21–23:28）。',note:'MCP 接入案例'},
@@ -2664,7 +2671,7 @@ const DATA=[
  {day:'第 2 天 · 大模型、MCP 与网页审美',time:'25:25',sec:1525,name:'REA（Reverse Engineer Anything）',cat:'编程 / 开发',bar:'#8b5cf6',desc:'开源逆向分析工具（GitHub: github.com/morluto/rea），讲师直白称教"如何反解"，通过 MCP 接入 Codex 等编程助手查清网页或软件的实现机制（小恐龙调速案例）。',note:''},
  // 第3天
  {day:'第 3 天 · 图片与 AI MV',time:'25:40',sec:1540,name:'Suno',cat:'音乐生成',bar:'#ec4899',desc:'AI 音乐生成工具。第3天先展示 Suno 生成的 MV 样片（水与影、列车与星空等风格），第6天配乐环节又用它"现做一段"背景音乐，搭配现成音效包。',note:''},
- {day:'第 3 天 · 图片与 AI MV',time:'26:29',sec:1589,name:'豆包',cat:'图片 / 视频',bar:'#ec4899',desc:'字节跳动的 AI 工具，课程用它直出 9 秒真人特写、30 秒空镜等视频片段，纯提示词生成。',note:''},
+ {day:'第 3 天 · 图片与 AI MV',time:'26:29',sec:1589,name:'豆包',cat:'图片 / 视频',bar:'#ec4899',desc:'AI 大模型排行榜 Top 10，字节跳动的 AI 工具，课程用它直出 9 秒真人特写、30 秒空镜等视频片段，纯提示词生成。',note:'大模型 Top 10'},
  {day:'第 3 天 · 图片与 AI MV',time:'27:11',sec:1631,name:'Muse',cat:'图片 / 视频',bar:'#ec4899',desc:'视频生成模型，主打"便宜"——生成一段约 2 元，远低于其他主流模型（¥4.50～¥7.56）。课程用它做"两元国风平替"，对照两段成片探索不同风格。',note:''},
  {day:'第 3 天 · 图片与 AI MV',time:'27:23',sec:1643,name:'OpenMontage',cat:'编程 / 开发',bar:'#8b5cf6',desc:'开源自动剪辑项目（GitHub: OpenMontageInc/OpenMontage），把多段素材自动剪成 MV，课程带大家安装并实测。',note:''},
  {day:'第 3 天 · 图片与 AI MV',time:'28:03',sec:1683,name:'Seedance 2.5',cat:'图片 / 视频',bar:'#ec4899',desc:'字节的视频生成模型，用来生成其他风格样片（讲师提到整套约 600 元太贵，课上没要求学员掏钱）；课程还讲了标准身高防变形、九宫格分镜、对口型等技巧。',note:''},
@@ -2680,7 +2687,7 @@ const DATA=[
  // 第7天
  {day:'第 7 天 · 软硬件开发 VibeCoding',time:'38:07',sec:2287,name:'Vibe Coding',cat:'编程 / 开发',bar:'#8b5cf6',desc:'由 Andrej Karpathy 提出、被 MIT 科技评论报道的编程方式：用自然语言让 AI 写代码，边说边改。',note:'概念 + 实践'},
  {day:'第 7 天 · 软硬件开发 VibeCoding',time:'39:29',sec:2369,name:'GitHub',cat:'编程 / 开发',bar:'#8b5cf6',desc:'代码托管平台，课程用它做"存档"（Git 随时回退）和把做好的网页 / 项目上线发布。',note:''},
- {day:'第 7 天 · 软硬件开发 VibeCoding',time:'39:47',sec:2387,name:'DeepSeek',cat:'编程 / 开发',bar:'#8b5cf6',desc:'国产开源大模型，课程拆开讲"DeepSeek 与 Harness"，讲开源 / 闭源选型与企业为何选国产开源。',note:''},
+ {day:'第 7 天 · 软硬件开发 VibeCoding',time:'39:47',sec:2387,name:'DeepSeek',cat:'编程 / 开发',bar:'#8b5cf6',desc:'AI 大模型排行榜 Top 7，国产开源大模型，课程拆开讲"DeepSeek 与 Harness"，讲开源 / 闭源选型与企业为何选国产开源。',note:'大模型 Top 7'},
  {day:'第 7 天 · 软硬件开发 VibeCoding',time:'40:42',sec:2442,name:'ESP32',cat:'硬件',bar:'#10b981',desc:'常用主控芯片，硬件开发部分用它做"开机"演示，配合传感器、执行器理解嵌入式软硬件。',note:''},
  {day:'第 7 天 · 软硬件开发 VibeCoding',time:'40:43',sec:2443,name:'树莓派',cat:'硬件',bar:'#10b981',desc:'小型单板电脑；第 7 天下午硬件课与 ESP32 一同提及，并宣布产品班后续免费加开线下硬件实验课（学员自购树莓派或 ESP32 板即可参加）。',note:'口播提及'},
  {day:'第 7 天 · 软硬件开发 VibeCoding',time:'41:12',sec:2472,name:'Moji 2（硬件小机器人）',cat:'硬件',bar:'#10b981',desc:'课堂现场展示的小机器人，支持语音聊天、表情随情绪变化、联网调用大模型、更换角色和声音。课上演示三个案例：①小机器人上的酒水 agent（知识库→agent 在 Moji 上→说给客人听）；②手机、机器人、电脑串起来，用微信小程序「赛博灵宠」拿配对钥匙（MCP 服务配置）；③全场闪光灯同步。',note:''},
@@ -2771,7 +2778,14 @@ const SITE_MAP={
   '树莓派':{url:'https://www.raspberrypi.com', net:'cn', btn:'官网'},
   'Moji 2':{url:'https://github.com/78/xiaozhi-esp32', net:'vpn', btn:'开源生态'},
   'weiyu-vibevideo-skills':{url:'https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills', net:'vpn', btn:'开源仓库'},
-  'VibeMotion':{url:'https://github.com/vibe-motion/skills', net:'vpn', btn:'开源仓库'}
+  'VibeMotion':{url:'https://github.com/vibe-motion/skills', net:'vpn', btn:'开源仓库'},
+  'MiniMax':{url:'https://agent.minimaxi.com', net:'cn', btn:'官网'},
+  'GLM（智谱清言）':{url:'https://chatglm.cn', net:'cn', btn:'官网'},
+  'Qwen（通义千问）':{url:'https://tongyi.aliyun.com', net:'cn', btn:'官网'},
+  'Kimi':{url:'https://www.kimi.com', net:'cn', btn:'官网'},
+  'Gemini':{url:'https://gemini.google.com', net:'vpn', btn:'官网'},
+  'OpenAI（ChatGPT）':{url:'https://chatgpt.com', net:'vpn', btn:'官网'},
+  'Claude':{url:'https://claude.ai', net:'vpn', btn:'官网'}
 };
 
 function findSiteForTool(toolName){
@@ -4392,55 +4406,55 @@ document.getElementById('libSubtabs').addEventListener('click', e=>{
 (function initModels(){
   const TIERS=[
     {
-      lvl:'炼气 · 豆包', tag:'国产零门槛入门',
+      lvl:'Top 10 · 豆包', tag:'国产零门槛入门',
       desc:'字节跳动旗下，国内直接打开就能用，语音交互顺滑，第 3 天也用来纯提示词直出 9 秒真人特写视频。',
       models:[['日常对话 / 语音模式','免费好用，适合纯零基础当第一只练手 AI'],['生图 / 短视频','配合即梦做参考图与轻短视频试水']],
       tip:'省钱提示：免费零门槛，新手日常聊天、语音提问首选。'
     },
     {
-      lvl:'筑基 · MiniMax', tag:'音视频与多模态新锐',
+      lvl:'Top 9 · MiniMax', tag:'音视频与多模态新锐',
       desc:'国产多模态表现突出，课上实测了它的语音克隆能力，并引用其关于“扩散模型未来主攻 3D 世界模型”的判断。',
       models:[['文本 / Agent','国产全能路线，适合日常助手与创作'],['语音克隆 / 音视频','课上实测约 ¥0.065，首次音色另收 99 元']],
       tip:'对比建议：单看克隆音性价比，课上网页端更推 Fish Audio。'
     },
     {
-      lvl:'金丹 · GLM', tag:'智谱清言 · 国产老牌主力',
+      lvl:'Top 8 · GLM', tag:'智谱清言 · 国产老牌主力',
       desc:'智谱 AI 推出的大模型家族，中文理解扎实、工具调用与国内生态适配成熟，位于国产中坚阵营。',
       models:[['轻量快响应版','日常问答、总结文档速度快'],['旗舰推理版','适合中文长分析与结构化任务']],
       tip:'使用场景：国内网络直连稳定，适合做日常备用主力。'
     },
     {
-      lvl:'元婴 · DeepSeek', tag:'国产开源高性价比',
+      lvl:'Top 7 · DeepSeek', tag:'国产开源高性价比',
       desc:'国内直连顺畅、逻辑推理极强且开源透明；第 7 天专门拆解“DeepSeek 与 Harness”讲开源 vs 闭源选型。',
       models:[['常规对话（非深度思考）','响应快，适合日常写稿、改文案、采访定位'],['深度思考（R1 推理）','复杂逻辑拆解、理清思路性价比极高']],
       tip:'省钱提示：跑自动剪辑与批量文案 Token 成本极低，几十块就能跑很久。'
     },
     {
-      lvl:'化神 · Grok', tag:'xAI · Bot 生态与实时信息',
+      lvl:'Top 6 · Grok', tag:'xAI · Bot 生态与实时信息',
       desc:'第 1 天实战主角 Grok Bot 的底座，适合上手搭定时日报、大白话伴读、录屏教 AI 与多 Bot 群聊。',
       models:[['日常快速对话','刷海外实时资讯、轻问答'],['Grok Bot（Agent）','第 1 天从 0 建第一只专属小助手']],
       tip:'注意门槛：需海外网络与账号，零基础可先用国产工具跑顺再看。'
     },
     {
-      lvl:'炼虚 · Qwen（千问）', tag:'阿里通义 · 开源生态全面',
+      lvl:'Top 5 · Qwen（千问）', tag:'阿里通义 · 开源生态全面',
       desc:'阿里通义千问家族，开源模型体系非常完整（含第 6 天提到的本地 Qwen3-TTS 语音方案），开发者生态丰富。',
       models:[['云端千问模型','国内直连，写作、翻译、代码综合均衡'],['本地开源模型 / TTS','电脑性能够的话可本地跑，只花电费']],
       tip:'搭配建议：配合同门「通义听悟」做听课录音转文字很顺手。'
     },
     {
-      lvl:'合体 · Kimi', tag:'国产榜首 · 长文深读',
+      lvl:'Top 4 · Kimi', tag:'国产榜首 · 长文深读',
       desc:'原课件标为合体期国产榜首（Kimi K3.1-Pro），看家本领是超长资料耐力深读与开源架构领跑，线下普及也点名 Kimi Code。',
       models:[['Kimi 长文深读','百页复杂材料拆解与多步调研极稳'],['Kimi Code','国内易上手的本土 AI 编程助手之一']],
       tip:'适用场景：丢一整份几十页 PDF / 资料包让它深挖重点。'
     },
     {
-      lvl:'大乘 · Gemini', tag:'Google · 多模态与生图强项',
+      lvl:'Top 3 · Gemini', tag:'Google · 多模态与生图强项',
       desc:'看图、看视频与跨模态理解极强，第 3 天课上专门用 Nano Banana 生成人物正面全身资产图防变形。',
       models:[['Flash 轻量快档','响应极快，看图、整理资料高性价比'],['Pro 旗舰多模态','处理长视频、复杂图文分析与生图']],
       tip:'课上省钱法（20:57）：讲师提到可用约 60 元/年的省钱凑合方案。'
     },
     {
-      lvl:'渡劫 · OpenAI（GPT）', tag:'ChatGPT / Codex 所属公司 · 四款型号分工',
+      lvl:'Top 2 · OpenAI（GPT）', tag:'ChatGPT / Codex 所属公司 · 四款型号分工',
       desc:'9 天课里高频登场的工程主力（ChatGPT / GPT / Codex，课上用来魔改网页、拆人物资产、做直播录制工具）；原课件专门给了 OpenAI（GPT）家 4 款型号分工口诀：',
       models:[
         ['壹 · 杂活极省用 Luna','小杂活、简单处理最省额度'],
@@ -4451,8 +4465,8 @@ document.getElementById('libSubtabs').addEventListener('click', e=>{
       tip:'避坑提醒：连学 9 天容易撞 7 天额度重置，别把复杂档位浪费在简单问答上！'
     },
     {
-      lvl:'真仙 · Claude', tag:'封神榜榜首 · 代码与规划巅峰',
-      desc:'代码理解、长程规划与审美综合实力位居封神榜顶端（飞升真仙），也是复杂 Agent 协作的天花板。',
+      lvl:'Top 1 · Claude', tag:'排行榜第 1 · 代码与规划巅峰',
+      desc:'代码理解、长程规划与审美综合实力位居综合实力排行榜第 1，也是复杂 Agent 协作的天花板。',
       models:[['Haiku / Sonnet 日常主力','速度快、写代码与文案综合体验极佳'],['Opus 顶级旗舰','处理最难的系统规划与深度任务']],
       tip:'使用建议：受限于海外网络与账号门槛，新手先用国产顺手后再慢慢进阶体验即可。'
     }
@@ -4466,6 +4480,7 @@ document.getElementById('libSubtabs').addEventListener('click', e=>{
     {name:'最高', speed:'2 分钟以上', cost:'●●●●●○ 很贵', good:'单人把一个难题想到最深（如严密推导、疑难架构决策）', avoid:'小任务开最高纯属杀鸡用牛刀。'},
     {name:'Ultra', isUltra:true, speed:'最慢（团队并行）', cost:'●●●●●● 额度黑洞', good:'搭带登录和数据的完整产品网站、从零做 3D 游戏 Demo、50 页资料做成全套课件、解卡三天的难题', avoid:'原课件红牌警告：Ultra 不是“更用心”，而是“叫来一个团队”同时干＋互相检查！翻译一句话、写朋友圈文案、急着要答案时千万别开！'}
   ];
+  TIERS.reverse();
   const tTabs=document.getElementById('tierTabs'), tDet=document.getElementById('tierDetail');
   function showTier(i){
     tTabs.querySelectorAll('.tier-btn').forEach((b,idx)=>b.classList.toggle('on',idx===i));
@@ -4608,7 +4623,7 @@ const ACHIEVEMENTS=[
   {ico:'🔥', name:'连击之王', desc:'连续 3 关零失误一次过关', check:()=>state.bestStreak>=3},
   {ico:'🛠️', name:'动手实干家', desc:'复制任意 1 条 AI 贴身教练指令', check:()=>!!state.flags.coachCopied},
   {ico:'🧪', name:'提示词炼丹师', desc:'在积木实验室复制 1 条定制词', check:()=>!!state.flags.promptCopied},
-  {ico:'⚔️', name:'识模慧眼', desc:'查看大模型修仙封神榜与思考强度', check:()=>!!state.flags.modelViewed},
+  {ico:'🏆', name:'识模慧眼', desc:'查看 AI 大模型排行榜与思考强度', check:()=>!!state.flags.modelViewed},
   {ico:'🧰', name:'工具收藏家', desc:'在工具库标记掌握 5 个以上工具', check:()=>Object.values(state.tools).filter(Boolean).length>=5},
   {ico:'🏆', name:'九炼成钢真仙', desc:'全部 8 关通关达成！', check:()=>clearedIds().length>=STAGES.length}
 ];
