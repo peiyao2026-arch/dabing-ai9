@@ -1625,15 +1625,17 @@
     .dock-launcher{padding:7px 11px 7px 9px;font-size:11.5px;gap:5px}
     .dock-launcher .dl-portal-ico{width:15px;height:15px}
     .dock-launcher.is-open{transform:translateX(-55px) scale(.78);transition:transform .2s ease 0s,opacity .14s ease 0s}
-    .dock-bar{bottom:10px;padding:4px 6px;gap:4px;border-radius:15px;max-width:calc(100vw - 14px);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .dock-bar{bottom:8px;padding:3px 5px;gap:2.5px;border-radius:13px;max-width:calc(100vw - 14px);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:rgba(255,255,255,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(203,213,225,.72);box-shadow:0 6px 18px rgba(15,23,42,.12)}
+    .dock-bar.is-open{opacity:.84}
+    .dock-bar.is-open:hover,.dock-bar.is-open:active{opacity:.98}
     .dock-bar::-webkit-scrollbar{display:none}
-    .dk-item{padding:4px 7px;border-radius:10px;gap:1px}
+    .dk-item{padding:3px 5px;border-radius:8px;gap:1px}
     .dk-item:hover{transform:translateY(-2px) scale(1.03)}
-    .dk-ico{font-size:13.5px}
-    .dk-lbl{font-size:10px}
-    .dk-sep{height:22px}
-    .dk-min{padding:4px 7px;border-radius:10px;gap:1px}
-    .dk-min .dk-ico{font-size:12px !important}
+    .dk-ico{font-size:12px}
+    .dk-lbl{font-size:9px;letter-spacing:-.01em}
+    .dk-sep{height:18px}
+    .dk-min{padding:3px 5px;border-radius:8px;gap:1px;background:rgba(255,255,255,.78)}
+    .dk-min .dk-ico{font-size:11px !important}
   }
   @keyframes mobBotScaredRun{
     0%  {transform:translate(0,0) rotate(0deg) scale(1,1);opacity:1}
@@ -1648,6 +1650,131 @@
     0%  {transform:translate(76px,-8px) rotate(-14deg) scale(.85);opacity:0}
     55% {transform:translate(-4px,-10px) rotate(5deg) scale(1.05);opacity:1}
     100%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
+  }
+  /* ===== Mobile Responsive Typography & Anti-Wrap Polish (<=600px, Desktop Untouched) ===== */
+  @media(max-width:600px){
+    .wrap{padding:0 10px}
+    header.app-hero{padding:16px 0 22px}
+    .hero-bar{gap:6px;margin-bottom:8px}
+    .hero-kicker{font-size:10.5px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .hero-right{gap:6px}
+    .hero-rank-badge,.sfx-btn{font-size:11px;padding:3.5px 9px;white-space:nowrap}
+    .hero-title{font-size:18.5px;line-height:1.3;margin-bottom:5px}
+    .hero-sub{font-size:11.5px;line-height:1.5}
+
+    /* Block 1: Identity Camp & Beginner Jargon Bar */
+    .camp4-card{padding:12px 11px 13px;border-radius:15px}
+    .camp4-topbar{gap:7px;margin-bottom:10px}
+    .camp4-lbl{font-size:13.2px;gap:6px;line-height:1.35}
+    .camp4-budget{gap:5px;font-size:11.5px}
+    .cb-btn{font-size:11px;padding:3.5px 8px;white-space:nowrap}
+    #foldCamp4Btn{font-size:11px;padding:3.5px 8px;white-space:nowrap}
+    .quick-bar{padding:8px 10px;margin-top:10px}
+    .qb-head{gap:6px;flex-wrap:nowrap}
+    .qb-title{font-size:11.8px;gap:5px;min-width:0}
+    .qb-pill{font-size:9.8px;padding:1.5px 6px;white-space:nowrap;flex-shrink:0}
+    .qb-toggle{font-size:10.8px;padding:3px 7px;white-space:nowrap;flex-shrink:0}
+    .jpill{font-size:11px;padding:3.5px 8px}
+    .jargon-ans{font-size:11.8px;padding:8px 10px}
+
+    /* Block 2: 4-Tab Bar & Pane */
+    .block2-card{padding:12px 10px 14px;border-radius:15px}
+    .block2-head{gap:6px;margin-bottom:10px}
+    .block2-sub{font-size:11px;padding:4px 10px}
+    .app-tabs{gap:7px}
+    .atab{padding:9px 8px;gap:6px;border-radius:12px}
+    .atab.on{padding:9px 8px 9px 10px}
+    .atab-ico{font-size:16px}
+    .atab-title{font-size:12.2px}
+    .atab.on .atab-title{font-size:12.6px}
+    .atab-sub{font-size:10px}
+    .atab-badge{font-size:9.5px;padding:1px 5px}
+    .atab-ring{width:22px;height:22px}
+    .atab-ring svg{width:12px;height:12px}
+    .atab.on .atab-cue{max-width:24px}
+    .block2-pane{padding:12px 10px 14px;border-radius:13px}
+
+    /* Tab 1: Game Stats, 8 Stage Cards & Mini-Game Arena */
+    .game-stats-row{gap:6px;margin-bottom:12px}
+    .gstat-pill{font-size:11.2px;padding:4.5px 10px;gap:4px;white-space:nowrap}
+    .gstat-pill b{font-size:12.5px}
+    .gstat-ctrl{font-size:11px;padding:4.5px 9px;white-space:nowrap}
+    .map-grid{gap:9px;margin-bottom:12px}
+    .sc-top{padding:8px 10px;font-size:12.5px}
+    .sc-tag{font-size:9.8px;padding:1.5px 6px}
+    .sc-body{padding:9px 10px 10px;gap:6px}
+    .sc-desc{font-size:11.6px}
+    .sc-stars{font-size:13.5px;letter-spacing:1px}
+    .sc-foot-pill{font-size:10.5px;padding:2.5px 8px;white-space:nowrap}
+
+    .arena-card{padding:12px 10px;border-radius:13px}
+    .arena-head{gap:6px;padding-bottom:9px;margin-bottom:10px}
+    .arena-badge{font-size:11.5px;padding:4px 10px}
+    .arena-head-r{gap:5px}
+    .arena-head-r button{font-size:11px;padding:4px 8px;white-space:nowrap}
+    .match-grid{grid-template-columns:1fr 28px 1fr;gap:4px}
+    .match-col{gap:8px}
+    .mcard{padding:8px 10px 8px 8px;font-size:11.4px;line-height:1.35;border-radius:10px}
+    .mcard.is-r{padding:8px 8px 8px 12px}
+    .spot-row{padding:8px 9px;gap:6px}
+    .spot-main{font-size:11.8px;gap:6px}
+    .oslot{padding:8px 9px}
+    .oslot-idx{font-size:10.5px}
+    .oslot-txt{font-size:11.6px}
+    .oslot-ph{font-size:10.8px}
+    .order-pool{gap:6px;padding:9px}
+    .opill{font-size:11.4px;padding:6px 9px}
+    .dev-opt{padding:9px 10px}
+    .dev-opt-txt{font-size:11.8px}
+    .dev-budget-row{font-size:11.4px;gap:6px}
+    .arena-actions{gap:6px;margin-top:10px}
+    .arena-actions button{font-size:11.8px;padding:7px 11px;white-space:nowrap}
+
+    /* Tab 2: Practice Hub & Prompt Lab */
+    .sec-intro h2{font-size:16px}
+    .sec-intro p{font-size:11.5px}
+    .pfilter-grid{gap:8px}
+    .pf-bar{padding:6px 8px;font-size:11.5px}
+    .pf-body{padding:7px 8px;font-size:11px;line-height:1.4}
+    .practice-card{padding:12px 10px}
+    .practice-title{font-size:14px;gap:5px}
+    .pack-tabs{gap:6px}
+    .pack-tab{font-size:11px;padding:6px 7px}
+    .sdot{font-size:11px;padding:3.5px 8px;white-space:nowrap}
+    .step-panel{padding:10px 11px}
+    .step-title{font-size:13px}
+    .coach-intro,.coach-pre{font-size:11.8px}
+    .pl-chk{padding:7px 9px;font-size:11.8px}
+    .effort-pill{padding:6px 5px;font-size:11px}
+
+    /* Tab 3 & 4: Library & Trophy */
+    .sub-panel{padding:12px 10px}
+    .sub-panel h3{font-size:13.8px}
+    .ptable{font-size:11.4px}
+    .ptable th,.ptable td{padding:6px 5px}
+    .day-toolbar{padding:9px 10px}
+    .dnav-btn,.vs-btn{font-size:11px;padding:3.5px 7px;white-space:nowrap}
+    .dcard-head{padding:10px 11px;gap:6px}
+    .dtitle{font-size:13px;min-width:0}
+    .dtime,.fold-btn{font-size:10.8px;padding:2.5px 7px;white-space:nowrap}
+    .dcard-body{padding:10px 11px}
+    .oral-list li,.dsec ul{font-size:11.8px}
+    .tkpi b{font-size:24px}
+    .tkpi span{font-size:11.5px}
+    .ach-grid{gap:8px}
+    .ach-card{padding:10px 8px}
+    .ach-ico{font-size:24px}
+    .ach-name{font-size:12px}
+    .ach-desc{font-size:10.5px}
+    .mitem-txt b{font-size:12.2px}
+    .mitem-txt span{font-size:11.5px}
+  }
+  @media(max-width:410px){
+    .hero-title{font-size:16.8px}
+    .camp4-lbl{font-size:12.4px}
+    .atab-title{font-size:11.5px}
+    .atab.on .atab-title{font-size:11.8px}
+    .mcard{font-size:10.8px;padding:7px 8px 7px 7px}
   }
   @media(prefers-reduced-motion:reduce){
     .dock-launcher,.dock-launcher::before,.dl-sheen,.dl-arrow,.dl-beacon-bob,.dl-ring-pulse,.bot-svg,.eyes-idle,.dstar,.bot-qmark,.c4-curl-svg{animation:none !important}
