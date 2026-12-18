@@ -1123,7 +1123,7 @@
   /* Prompt Builder Lab */
   .plab-card{
     background:var(--card);border:1.5px solid var(--line);border-radius:16px;
-    padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:14px;
+    padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:54px;
   }
   .plab-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:12px}
   @media(max-width:760px){.plab-grid{grid-template-columns:1fr}}
@@ -1216,20 +1216,33 @@
 
   /* Tools Grid */
   .toolbar{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-bottom:14px}
-  .search{width:100%;position:relative;scroll-margin-top:20px}
+  .search{width:100%;position:relative;scroll-margin-top:20px;transform-origin:center center;will-change:transform}
   .search input{width:100%;padding:11px 14px 11px 38px;border:2px solid #93c5fd;border-radius:12px;font-size:14px;background:var(--card);color:var(--ink);outline:none;box-shadow:0 3px 10px rgba(37,99,235,.07);transition:border-color .18s,box-shadow .18s,padding-right .18s}
   .search input:hover{border-color:#60a5fa}
   .search.has-val input{padding-right:112px}
   .search input:focus{border-color:#2563eb;box-shadow:0 0 0 3.5px rgba(37,99,235,.16),0 4px 12px rgba(37,99,235,.10)}
   .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
   .search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:#3b82f6;pointer-events:none}
-  .search.search-pop{animation:searchPopBounce .52s cubic-bezier(.34,1.56,.64,1) 3}
-  .search.search-pop input{border-color:#2563eb;box-shadow:0 0 0 5px rgba(37,99,235,.24),0 8px 22px rgba(37,99,235,.20)}
+  .search::after{
+    content:"";position:absolute;inset:-2px;border-radius:14px;pointer-events:none;
+    border:2px solid #2563eb;
+    box-shadow:0 0 0 6px rgba(37,99,235,.26),0 8px 24px rgba(37,99,235,.22);
+    opacity:0;will-change:opacity;
+  }
+  .search.search-pop{animation:searchPopBounce .5s ease-in-out 1 both}
+  .search.search-pop::after{animation:searchPopGlow .5s ease-in-out 1 both}
   @keyframes searchPopBounce{
-    0%{transform:scale(1)}
-    45%{transform:scale(1.032)}
-    78%{transform:scale(.992)}
-    100%{transform:scale(1)}
+    0%{transform:scale3d(1,1,1)}
+    22%{transform:scale3d(1.032,1.032,1)}
+    46%{transform:scale3d(.992,.992,1)}
+    72%{transform:scale3d(1.032,1.032,1)}
+    100%{transform:scale3d(1,1,1)}
+  }
+  @keyframes searchPopGlow{
+    0%,100%{opacity:0}
+    22%{opacity:1}
+    46%{opacity:.18}
+    72%{opacity:1}
   }
   .search-tools{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:4px}
   .search.has-val .search-tools{display:flex}
@@ -5418,17 +5431,19 @@ function flashTarget(el){
 const spotBg=document.getElementById('dockSpotBg');
 const spotHole=document.getElementById('dockSpotHole');
 const spotTag=document.getElementById('dockSpotTag');
-let spotTimer=null, spotDelayTimer=null;
+let spotTimer=null, spotDelayTimer=null, spotRaf=null;
 function clearDockSpotlight(){
   clearTimeout(spotTimer); clearTimeout(spotDelayTimer);
+  if(spotRaf){ cancelAnimationFrame(spotRaf); spotRaf=null; }
   if(spotBg) spotBg.classList.remove('on');
   if(spotHole) spotHole.classList.remove('on');
 }
-function triggerDockSpotlight(target, label){
+function triggerDockSpotlight(target, label, opts){
   const els=(Array.isArray(target)?target:[target]).filter(Boolean);
   if(!els.length || !spotHole || !spotBg) return;
+  const fitExact=!!(opts && opts.fitExact);
   clearDockSpotlight();
-  spotDelayTimer=setTimeout(()=>{
+  function syncSpotRect(){
     let minT=Infinity, minL=Infinity, maxR=-Infinity, maxB=-Infinity;
     for(const el of els){
       const r=el.getBoundingClientRect();
@@ -5438,26 +5453,46 @@ function triggerDockSpotlight(target, label){
       if(r.right>maxR) maxR=r.right;
       if(r.bottom>maxB) maxB=r.bottom;
     }
-    if(!isFinite(minT)) return;
-    const pad=8;
-    const top=Math.max(8, minT - pad);
-    const left=Math.max(6, minL - pad);
-    const right=Math.min(window.innerWidth - 6, maxR + pad);
-    const bottom=Math.min(window.innerHeight - 10, maxB + pad);
-    const width=Math.max(60, right - left);
-    const height=Math.max(48, bottom - top);
+    if(!isFinite(minT)) return false;
+    let top, left, width, height;
+    if(fitExact){
+      top=minT;
+      left=minL;
+      width=Math.max(60, maxR - minL);
+      height=Math.max(48, maxB - minT);
+      spotHole.style.borderRadius=getComputedStyle(els[0]).borderRadius || '16px';
+    }else{
+      const pad=8;
+      top=Math.max(8, minT - pad);
+      left=Math.max(6, minL - pad);
+      const right=Math.min(window.innerWidth - 6, maxR + pad);
+      const bottom=Math.min(window.innerHeight - 10, maxB + pad);
+      width=Math.max(60, right - left);
+      height=Math.max(48, bottom - top);
+      spotHole.style.borderRadius='16px';
+    }
     spotHole.style.top=top+'px';
     spotHole.style.left=left+'px';
     spotHole.style.width=width+'px';
     spotHole.style.height=height+'px';
     if(spotTag){
       spotTag.textContent=label;
-      spotTag.classList.toggle('at-bottom', top < 48);
+      spotTag.classList.toggle('at-bottom', !fitExact && top < 48);
     }
+    return true;
+  }
+  spotDelayTimer=setTimeout(()=>{
+    if(!syncSpotRect()) return;
     spotBg.classList.add('on');
     spotHole.classList.add('on');
+    const track=()=>{
+      if(!spotHole.classList.contains('on')){ spotRaf=null; return; }
+      syncSpotRect();
+      spotRaf=requestAnimationFrame(track);
+    };
+    spotRaf=requestAnimationFrame(track);
     spotTimer=setTimeout(clearDockSpotlight, 3000);
-  }, 520);
+  }, 360);
 }
 if(spotBg) spotBg.addEventListener('click', clearDockSpotlight);
 window.addEventListener('wheel', ()=>{ if(spotHole && spotHole.classList.contains('on')) clearDockSpotlight(); }, {passive:true});
@@ -5497,7 +5532,7 @@ if(dockBarEl){
       syncDockActive('prompt');
       requestAnimationFrame(()=>{
         const pl=document.getElementById('promptLabCard');
-        if(pl){ pl.scrollIntoView({behavior:'smooth', block:'start'}); triggerDockSpotlight(pl, '👇 提示词助手在这里！'); }
+        if(pl){ pl.scrollIntoView({behavior:'smooth', block:'start'}); triggerDockSpotlight(pl, '👇 提示词助手在这里！', {fitExact:true}); }
       });
     }else if(k==='tools'){
       clearDockSpotlight();
@@ -5506,13 +5541,18 @@ if(dockBarEl){
       syncDockActive('tools');
       requestAnimationFrame(()=>{
         const qWrap=document.getElementById('toolSearchWrap') || document.getElementById('lib-tools');
+        const qInp=document.getElementById('q');
         if(qWrap){
           qWrap.scrollIntoView({behavior:'smooth', block:'start'});
-          qWrap.classList.remove('search-pop'); void qWrap.offsetWidth; qWrap.classList.add('search-pop');
-          setTimeout(()=>qWrap.classList.remove('search-pop'), 1700);
+          clearTimeout(qWrap._popStartT); clearTimeout(qWrap._popEndT);
+          qWrap.classList.remove('search-pop');
+          qWrap._popStartT=setTimeout(()=>{
+            if(qInp && window.innerWidth>760){ try{ qInp.focus({preventScroll:true}); }catch(err){} }
+            void qWrap.offsetWidth;
+            qWrap.classList.add('search-pop');
+            qWrap._popEndT=setTimeout(()=>qWrap.classList.remove('search-pop'), 560);
+          }, 200);
         }
-        const qInp=document.getElementById('q');
-        if(qInp && window.innerWidth>760){ setTimeout(()=>{ try{ qInp.focus({preventScroll:true}); }catch(err){} }, 320); }
       });
     }else if(k==='practice'){
       switchAppTab('practice');
