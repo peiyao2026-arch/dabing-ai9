@@ -53,10 +53,10 @@
 
   /* Reference-1 Four-Color Block Cards (Header Band + Soft Tint Body + Bottom Pill) */
   .stage-card{background:var(--card);border:1.5px solid var(--line);overflow:hidden}
-  .stage-card.col-0{background:var(--c0-bg);border-color:var(--c0-bd)}
-  .stage-card.col-1{background:var(--c1-bg);border-color:var(--c1-bd)}
-  .stage-card.col-2{background:var(--c2-bg);border-color:var(--c2-bd)}
-  .stage-card.col-3{background:var(--c3-bg);border-color:var(--c3-bd)}
+  .stage-card.col-0{background:var(--c0-bg);border-color:var(--c0-bd);--sc-ac:#2563eb;--sc-ring:rgba(59,130,246,.22);--sc-sh:rgba(37,99,235,.18)}
+  .stage-card.col-1{background:var(--c1-bg);border-color:var(--c1-bd);--sc-ac:#ea580c;--sc-ring:rgba(249,115,22,.22);--sc-sh:rgba(234,88,12,.18)}
+  .stage-card.col-2{background:var(--c2-bg);border-color:var(--c2-bd);--sc-ac:#059669;--sc-ring:rgba(16,185,129,.22);--sc-sh:rgba(5,150,105,.18)}
+  .stage-card.col-3{background:var(--c3-bg);border-color:var(--c3-bd);--sc-ac:#db2777;--sc-ring:rgba(236,72,153,.22);--sc-sh:rgba(219,39,119,.18)}
   .stage-card.col-0 .sc-top{background:var(--c0-bar);color:#fff}
   .stage-card.col-1 .sc-top{background:var(--c1-bar);color:#fff}
   .stage-card.col-2 .sc-top{background:var(--c2-bar);color:#fff}
@@ -144,6 +144,8 @@
     100%{transform:translateY(0) rotateY(0deg)}
   }
   .c4-card.flipped{transform:rotateY(180deg) !important}
+  .c4-card.flipped .c4-front{pointer-events:none !important;z-index:1}
+  .c4-card.flipped .c4-back{pointer-events:auto !important;z-index:3}
 
   .c4-face{
     position:absolute;inset:0;
@@ -154,6 +156,8 @@
 
   /* Front Face — Plan B Collectible Card (Light Top + Vivid Color Middle + Light Bottom + Style 1 Bezier Curl) */
   .c4-front{
+    transform:rotateY(0deg) translateZ(1px);
+    pointer-events:auto;z-index:2;
     background:var(--c4-pale);
     border:2px solid var(--c4-bd);
     box-shadow:0 5px 0 var(--c4-edge), 0 12px 22px rgba(15,23,42,.10);
@@ -256,7 +260,8 @@
 
   /* Back Face (Soft Pastel Base + Crisp White Step Cards) */
   .c4-back{
-    transform:rotateY(180deg);
+    transform:rotateY(180deg) translateZ(1px);
+    pointer-events:none;z-index:1;
     border:2px solid var(--c4-bd);
     background:var(--c4-back-bg);
     box-shadow:0 5px 0 var(--c4-edge), 0 12px 26px var(--c4-sh);
@@ -538,7 +543,17 @@
   .stage-card:hover:not(.is-locked) .sc-foot-pill{transform:translateX(2px)}
   @keyframes scSheen{from{transform:translateX(-135%)}to{transform:translateX(135%)}}
   .stage-card.is-locked{cursor:not-allowed}
-  .stage-card.is-active{outline:3px solid var(--brand);outline-offset:1px}
+  .stage-card.is-active{
+    outline:none;
+    border-color:var(--sc-ac,var(--brand));
+    box-shadow:0 0 0 3.5px var(--sc-ring,rgba(59,130,246,.22)),0 10px 22px var(--sc-sh,rgba(37,99,235,.16));
+    transform:translateY(-2px);
+  }
+  .stage-card.is-active .sc-foot-pill{
+    background:var(--sc-ac,var(--brand)) !important;
+    color:#ffffff !important;
+    box-shadow:0 2px 6px var(--sc-sh,rgba(37,99,235,.22));
+  }
   .sc-top{
     padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:6px;
     font-size:14px;font-weight:800;
@@ -3531,7 +3546,7 @@ function renderGameTab(holdRank){
     const isSkipped=!stars && state.skipped.includes(st.id);
     const isLocked=!freeUnlock && i>maxIdx && !stars && !isSkipped;
     const isActive=i===activeStageIdx;
-    const pill=stars?`已获 ${stars} 星 ✓`:(isSkipped?'已跳过 · 可补玩':(isLocked?'🔒 通关前关解锁':'▶ 点击开始'));
+    const pill=stars?`已获 ${stars} 星 ✓`:(isSkipped?'已跳过 · 可补玩':(isLocked?'🔒 通关前关解锁':(isActive?'● 挑战中':'▶ 点击开始')));
     return `<button type="button" class="stage-card col-${i%4} ${stars?'is-cleared':''} ${isLocked?'is-locked':''} ${isActive?'is-active':''}" data-st-idx="${i}" ${isLocked?'disabled':''}>
       <div class="sc-top"><span>第 ${st.id} 关 · ${st.name}</span><span class="sc-tag">${g.tag}</span></div>
       <div class="sc-body">
