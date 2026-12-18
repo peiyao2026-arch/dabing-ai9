@@ -1217,17 +1217,40 @@
   /* Tools Grid */
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
   .search{flex:1;min-width:220px;position:relative}
-  .search input{width:100%;padding:10px 14px 10px 36px;border:1.5px solid var(--line);border-radius:11px;font-size:13.8px;background:var(--card);color:var(--ink);outline:none}
-  .search input:focus{border-color:var(--brand)}
-  .search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted)}
+  .search input{width:100%;padding:10px 14px 10px 36px;border:1.5px solid var(--line);border-radius:11px;font-size:13.8px;background:var(--card);color:var(--ink);outline:none;transition:border-color .18s,padding-right .18s}
+  .search.has-val input{padding-right:112px}
+  .search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+  .search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);pointer-events:none}
+  .search-tools{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:4px}
+  .search.has-val .search-tools{display:flex}
+  .search-clr{border:none;background:#e2e8f0;color:#475569;width:22px;height:22px;border-radius:999px;font-size:14px;line-height:1;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+  .search-clr:hover{background:#cbd5e1;color:#0f172a}
+  .search-go{border:none;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#ffffff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(37,99,235,.26);transition:transform .14s}
+  .search-go:hover{transform:translateY(-1px)}
+  .search-hit-bar{
+    display:none;width:100%;margin:-4px 0 12px;padding:8px 13px;border-radius:11px;
+    border:1.5px solid #93c5fd;background:linear-gradient(135deg,#eff6ff,#dbeafe);
+    color:#1d4ed8;font-size:12.5px;font-weight:800;cursor:pointer;
+    align-items:center;justify-content:space-between;gap:8px;text-align:left;
+    box-shadow:0 4px 12px rgba(37,99,235,.10);transition:transform .15s,box-shadow .15s;
+  }
+  .search-hit-bar.show{display:flex;animation:fadeSlide .2s ease}
+  .search-hit-bar:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(37,99,235,.18)}
+  .search-hit-pill{background:#2563eb;color:#ffffff;font-size:11px;font-weight:800;padding:2.5px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+  .card.search-hit{animation:searchHitPulse 1.35s ease}
+  @keyframes searchHitPulse{
+    0%{border-color:#2563eb;box-shadow:0 0 0 0 rgba(37,99,235,.48),0 10px 24px rgba(37,99,235,.18);transform:translateY(-3px)}
+    35%{border-color:#2563eb;box-shadow:0 0 0 7px rgba(37,99,235,.16),0 14px 28px rgba(37,99,235,.20);transform:translateY(-3px)}
+    100%{border-color:var(--line);box-shadow:var(--shadow);transform:none}
+  }
   .filters{display:flex;flex-wrap:wrap;gap:6px}
   .fbtn{border:1.5px solid #cbd5e1;background:var(--card);color:var(--ink);font-size:12.4px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
   .fbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
   .day-grp{margin-top:18px}
-  .day-h{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px;padding-bottom:6px;border-bottom:1.5px solid var(--line)}
-  .day-h h3{font-size:15.5px;font-weight:800}
+  .day-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;padding-bottom:6px;border-bottom:1.5px solid var(--line)}
+  .day-h h3{font-size:15.5px;font-weight:800;min-width:0}
   .day-h span{font-size:12px;color:var(--sub)}
-  .day-h .count{margin-left:auto;font-size:12px;color:var(--sub);background:#e8edf5;padding:2px 9px;border-radius:999px}
+  .day-h .count{margin-left:auto;font-size:12px;color:var(--sub);background:#e8edf5;padding:2px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
   .card{background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card.is-done{background:#fafdfb;border-color:#bbf7d0}
@@ -1748,6 +1771,8 @@
     .effort-pill{padding:6px 5px;font-size:11px}
 
     /* Tab 3 & 4: Library & Trophy */
+    .day-h h3{font-size:13.8px}
+    .day-h .count{font-size:11px;padding:2px 8px}
     .sub-panel{padding:12px 10px}
     .sub-panel h3{font-size:13.8px}
     .ptable{font-size:11.4px}
@@ -2093,14 +2118,20 @@
   <!-- ==================== TAB 3: 秘籍与工具库（模型 + 46 工具 + 9 天课件） ==================== -->
   <section class="app-panel" id="panel-library">
     <div class="lib-subtabs" id="libSubtabs">
-      <button type="button" class="lsub-btn on" data-lsub="tools">🧰 46 个正版工具官网 & 费用表</button>
       <button type="button" class="lsub-btn" data-lsub="models">🏆 AI 大模型排行榜 & 思考强度</button>
+      <button type="button" class="lsub-btn on" data-lsub="tools">🧰 46 个正版工具官网 & 费用表</button>
       <button type="button" class="lsub-btn" data-lsub="days">📚 9 天原课图文课件（34 张实图）</button>
     </div>
 
     <div class="lib-pane active" id="lib-tools">
       <div class="toolbar">
-        <div class="search"><input id="q" type="text" placeholder="搜索工具/大模型、用途或关键词（如 Claude / Gemini / Kimi / PixPin / Suno）…"></div>
+        <div class="search" id="toolSearchWrap">
+          <input id="q" type="search" enterkeyhint="search" placeholder="搜索工具/大模型、用途或关键词（如 Claude / Gemini / Kimi / PixPin / Suno）…">
+          <div class="search-tools">
+            <button type="button" class="search-clr" id="qClrBtn" title="清空搜索">×</button>
+            <button type="button" class="search-go" id="qGoBtn">定位 ↓</button>
+          </div>
+        </div>
         <div class="filters" id="filters">
           <button type="button" class="fbtn on" data-cat="all">全部</button>
           <button type="button" class="fbtn" data-cat="效率工具">效率工具</button>
@@ -2113,6 +2144,7 @@
           <button type="button" class="fbtn" data-cat="硬件">硬件</button>
         </div>
       </div>
+      <button type="button" class="search-hit-bar" id="searchHitBar"></button>
       <div class="empty" id="empty">没有匹配的工具，换个关键词试试。</div>
       <div id="content"></div>
       <div class="sub-panel">
@@ -4514,7 +4546,7 @@ function renderTools(){
   for(const [day,arr] of m){
     const vis=arr.filter(x=>(curCat==='all'||x.cat===curCat)&&(!s||(x.name+x.desc+x.cat+x.day+(x.note||'')).toLowerCase().includes(s)));
     if(!vis.length) continue; shown+=vis.length;
-    html+=`<div class="day-grp"><div class="day-h"><h3>${day}</h3><span>${arr[0].time} 起</span><span class="count">${vis.length} 项</span></div><div class="grid">`;
+    html+=`<div class="day-grp"><div class="day-h"><h3>${day}</h3><span class="count">${vis.length} 项</span></div><div class="grid">`;
     for(const x of vis){
       const done=!!state.tools[x._i];
       const site=findSiteForTool(x.name);
@@ -4535,13 +4567,63 @@ function renderTools(){
   }
   content.innerHTML=html;
   document.getElementById('empty').style.display=shown?'none':'block';
+  const wrapEl=document.getElementById('toolSearchWrap');
+  const hitBar=document.getElementById('searchHitBar');
+  if(wrapEl) wrapEl.classList.toggle('has-val', !!s);
+  if(hitBar){
+    if(s && shown){
+      const firstNameEl=content.querySelector('.card .name');
+      const firstName=firstNameEl?firstNameEl.textContent:'';
+      hitBar.innerHTML=`<span>✓ 找到 <b>${shown}</b> 个匹配工具${firstName?`（首项：${firstName}）`:''}</span><span class="search-hit-pill">直达首个 ↓</span>`;
+      hitBar.classList.add('show');
+    }else{
+      hitBar.classList.remove('show');
+    }
+  }
 }
+function jumpToFirstTool(blurInput){
+  const first=content.querySelector('.card');
+  if(!first) return;
+  if(blurInput && document.activeElement===q) q.blur();
+  first.scrollIntoView({behavior:'smooth', block:'center'});
+  first.classList.remove('search-hit'); void first.offsetWidth; first.classList.add('search-hit');
+  playSfx('click');
+}
+let qJumpTimer=null;
 document.getElementById('filters').addEventListener('click', e=>{
   const b=e.target.closest('.fbtn'); if(!b) return;
   document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); curCat=b.dataset.cat; renderTools();
 });
-q.addEventListener('input', renderTools);
+q.addEventListener('input', ()=>{
+  renderTools();
+  clearTimeout(qJumpTimer);
+  const s=q.value.trim();
+  if(s.length>=2){
+    qJumpTimer=setTimeout(()=>{ if(q.value.trim()===s) jumpToFirstTool(false); }, 550);
+  }
+});
+q.addEventListener('keydown', e=>{
+  if(e.key==='Enter'){
+    e.preventDefault();
+    clearTimeout(qJumpTimer);
+    renderTools();
+    jumpToFirstTool(true);
+  }
+});
+document.getElementById('qGoBtn').addEventListener('click', ()=>{
+  clearTimeout(qJumpTimer);
+  jumpToFirstTool(true);
+});
+document.getElementById('searchHitBar').addEventListener('click', ()=>{
+  clearTimeout(qJumpTimer);
+  jumpToFirstTool(true);
+});
+document.getElementById('qClrBtn').addEventListener('click', ()=>{
+  clearTimeout(qJumpTimer);
+  q.value=''; renderTools(); q.focus();
+  playSfx('click');
+});
 content.addEventListener('click', e=>{
   const cp=e.target.closest('[data-copy-tool]');
   if(cp){ const idx=Number(cp.dataset.copyTool)-1; if(DATA[idx]) copyText(DATA[idx].name, cp); return; }
