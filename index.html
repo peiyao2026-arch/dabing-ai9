@@ -4739,11 +4739,6 @@ q.addEventListener('click', ()=>{ renderSearchDropdown(); });
 q.addEventListener('input', ()=>{
   renderTools();
   renderSearchDropdown();
-  clearTimeout(qJumpTimer);
-  const s=q.value.trim();
-  if(s.length>=2){
-    qJumpTimer=setTimeout(()=>{ if(q.value.trim()===s) jumpToFirstTool(false); }, 420);
-  }
 });
 q.addEventListener('keydown', e=>{
   if(e.key==='Enter'){
