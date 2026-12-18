@@ -1003,6 +1003,8 @@
     display:flex;flex-direction:column;border-width:1.5px;border-style:solid;
   }
   .pf-bar{padding:8px 12px;font-size:13.8px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+  .pf-name{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .pf-ico{display:inline-flex;align-items:center;justify-content:center;width:16px;flex-shrink:0;line-height:1}
   .pf-body{padding:10px 12px;font-size:12.2px;color:#475569;line-height:1.45}
 
   .topic-strip{
@@ -1841,9 +1843,11 @@
     .sec-intro h2{font-size:16px}
     .sec-intro p{font-size:11.5px}
     .pfilter-grid{gap:8px}
-    .pf-bar{padding:5px 6px;font-size:10.4px;gap:3px;white-space:nowrap}
-    .pf-bar span{white-space:nowrap}
-    .pf-bar span:last-child{font-size:9.6px;opacity:.92;flex-shrink:0}
+    .pf-bar{padding:6px 8px;font-size:11px;gap:4px;white-space:nowrap}
+    .pf-name{gap:4px}
+    .pf-ico{width:14px;font-size:12px}
+    .pf-bar > span{white-space:nowrap}
+    .pf-bar > span:last-child{font-size:9.8px;opacity:.92;flex-shrink:0}
     .pf-body{padding:7px 8px;font-size:11px;line-height:1.4}
     .practice-card{padding:12px 10px}
     .practice-title{font-size:13.2px;gap:5px}
@@ -2192,19 +2196,19 @@
 
     <div class="pfilter-grid" id="pfilterGrid">
       <button type="button" class="pfilter-card col-0 on" data-pf="beginner">
-        <div class="pf-bar"><span>🌱 零基础入门</span><span>第 1–2 练</span></div>
+        <div class="pf-bar"><span class="pf-name"><span class="pf-ico">🌱</span>零基础入门</span><span>第 1–2 练</span></div>
         <div class="pf-body">不强制装软件！自由挑通义听悟 / 微信语音 / PixPin，学会跟 AI 说话口诀。</div>
       </button>
       <button type="button" class="pfilter-card col-1" data-pf="mv">
-        <div class="pf-bar"><span>🎵 做音乐与 AI MV</span><span>第 4–5 练</span></div>
+        <div class="pf-bar"><span class="pf-name"><span class="pf-ico">🎵</span>AI音乐与MV</span><span>第 4–5 练</span></div>
         <div class="pf-body">Suno 写原创歌 ＋ 2 元平替 Muse 出镜头 ＋ 一人剧组防穿帮全流程。</div>
       </button>
       <button type="button" class="pfilter-card col-2" data-pf="media">
-        <div class="pf-bar"><span>📱 自媒体起号剪辑</span><span>第 6–7 练</span></div>
+        <div class="pf-bar"><span class="pf-name"><span class="pf-ico">📱</span>自媒体起号</span><span>第 6–7 练</span></div>
         <div class="pf-body">门头改造 ＋ AI 采访出 60 秒稿 ＋ 克隆音补口误 ＋ Remotion 代码剪辑。</div>
       </button>
       <button type="button" class="pfilter-card col-3" data-pf="maker">
-        <div class="pf-bar"><span>🤖 零代码软硬件</span><span>第 3/8 练</span></div>
+        <div class="pf-bar"><span class="pf-name"><span class="pf-ico">🤖</span>零代码软硬件</span><span>第 3/8 练</span></div>
         <div class="pf-body">接通首个 MCP 外接线 ＋ 20 分钟零代码魔改自己的互动小网页。</div>
       </button>
     </div>
